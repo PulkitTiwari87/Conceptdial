@@ -1,4 +1,4 @@
-// The map: a three-quarter dial, read clockwise like a speedometer, of groups > bars > papers, seen through a camera that pans, zooms and turns.
+// The map: a three-quarter dial, read clockwise, of groups > bars > papers, seen through a camera that pans, zooms and turns.
 // World space is centred on the pivot; the dial runs from START over the top to END, with the open quarter at the bottom. Screen = centre + k * (rotate(world, r) - (x, y)).
 
 const TAU = Math.PI * 2;
@@ -167,7 +167,7 @@ export class Stage {
       this.closing = !swap && old.strip ? { strip: old.strip, t: this.openT || 1 } : null;
       this.openT = 0;
     }
-    if (swap) { this.pulses = []; this.pointed = null; this.clearLabels(); this.warped = null; this.warpT = 0; }
+    if (swap) { this.pulses = []; this.clearLabels(); this.warped = null; this.warpT = 0; }
     if (this.view.group && this.view.group !== this.warped) { this.warped = this.view.group; this.warpT = 0; }
     const moved = swap || old.group !== view.group || old.strip !== view.strip;
     if (moved) {
@@ -349,9 +349,6 @@ export class Stage {
     c.strokeStyle = `rgba(${INK},${strip ? 0.1 : 0.22})`;
     for (const r of [R.hub, R.fan]) { c.beginPath(); c.arc(0, 0, r, at(START), at(END)); c.stroke(); }
     c.setLineDash([]);
-    // End stops
-    c.lineWidth = 4 * px; c.strokeStyle = sheen(c, 0, 0, INK, group ? 0.3 : 0.9);
-    for (const a of [START, END]) { c.beginPath(); c.moveTo(...polar(at(a), R.arc - 9)); c.lineTo(...polar(at(a), R.arc + 5)); c.stroke(); }
 
     // Links between groups
     const top = dial.links[0]?.n || 1;
@@ -475,7 +472,6 @@ export class Stage {
     const c = this.f, { dpr, cam, view } = this;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, this.W, this.H);
-    if (!view.group) this.drawNeedle(c, dt);
     if (this.motion.matches) return;
     const focus = view.group || this.hover?.group;
     const lines = focus ? this.linked(focus) : view.dial.links.slice(0, 46);
@@ -494,18 +490,6 @@ export class Stage {
       return p.t < 1;
     });
     c.globalAlpha = 1;
-  }
-
-  /** The needle turns to the group under the pointer and stays there. */
-  drawNeedle(c, dt) {
-    const { dial } = this.view, to = this.warp((this.hover?.group || this.pointed || dial.groups[dial.groups.length >> 1]).a);
-    if (this.hover?.group) this.pointed = this.hover.group;
-    this.needle = this.needle === undefined || this.motion.matches ? to : this.needle + (to - this.needle) * Math.min(1, dt / 110);
-    const o = this.toScreen([0, 0]), tip = this.toScreen(polar(this.needle, dial.inner ? 36 : R.hub - 18)), a = this.needle + this.cam.r, r = clamp(this.cam.k * 5, 3, 9), side = polar(a + Math.PI / 2, r * 0.42);
-    c.fillStyle = `rgb(${ACCENT})`;
-    c.beginPath(); c.moveTo(o[0] + side[0], o[1] + side[1]); c.lineTo(...tip); c.lineTo(o[0] - side[0], o[1] - side[1]); c.fill();
-    c.fillStyle = BG; c.lineWidth = 2; c.strokeStyle = sheen(c, ...o, INK, 1);
-    c.beginPath(); c.arc(...o, r, 0, TAU); c.fill(); c.stroke();
   }
 
   // ---------- labels: real buttons, so they can be focused and read ----------

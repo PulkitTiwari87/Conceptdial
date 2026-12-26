@@ -8,14 +8,14 @@ export const fmt = (n) => n.toLocaleString('en');
 export const plural = (n, word) => `${fmt(n)} ${word}${n === 1 ? '' : 's'}`;
 export const when = (d) => (d.length > 4 ? new Date(`${d}-15`).toLocaleDateString('en', { month: 'long', year: 'numeric' }) : d);
 
-const KEY = 'neurodial.reading-list';
+const KEY = 'conceptdial.reading-list';
 const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch { return []; } };
 export const saved = new Set(read());
 
 // ---------- learning progress ----------
 // One status per step, shared by every roadmap that contains it. A concept's key is its slug.
 export const STATES = { learning: 'Learning', done: 'Done', skipped: 'Skipped' };
-const PROGRESS = 'neurodial.progress';
+const PROGRESS = 'conceptdial.progress';
 const tidy = (v) => ({
   steps: Object.fromEntries(Object.entries(v?.steps && typeof v.steps === 'object' ? v.steps : {}).filter(([k, s]) => /^[a-z0-9:-]+$/.test(k) && Object.hasOwn(STATES, s))),
   last: typeof v?.last === 'string' ? v.last : '',
@@ -31,11 +31,11 @@ export const progress = {
     if (road) this.now.last = road;
     this.write();
   },
-  backup: () => JSON.stringify({ app: 'neurodial', version: 1, progress: progress.now, readingList: [...saved] }, null, 2),
+  backup: () => JSON.stringify({ app: 'conceptdial', version: 1, progress: progress.now, readingList: [...saved] }, null, 2),
   /** Add a backup to what is here. Where both have a step, the backup wins. */
   restore(text) {
     const file = JSON.parse(text);
-    if (!['neurodial', 'guider'].includes(file?.app)) throw new Error('not a Neurodial backup'); // guider: the site's first name
+    if (!['conceptdial', 'neurodial', 'guider'].includes(file?.app)) throw new Error('not a Conceptdial backup'); // the last two are the site's earlier names
     const from = tidy(file.progress), list = (Array.isArray(file.readingList) ? file.readingList : []).filter((id) => store.byId.has(id));
     this.read();
     this.now = { steps: { ...this.now.steps, ...from.steps }, last: from.last || this.now.last };

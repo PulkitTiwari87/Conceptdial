@@ -87,25 +87,25 @@ export function paint(root) {
 export const pages = {
   roadmaps: () => ({
     title: 'Roadmaps',
-    html: `${head('Learn AI in order', `${D.roadmaps.length} paths through the concepts on the map, from first principles to running a model for real. Mark what you know, and Neurodial keeps your place.`, 'Roadmaps')}
+    html: `${head('Learn AI in order', `${D.roadmaps.length} paths through the concepts on the map, from first principles to running a model for real. Mark what you know, and Conceptdial keeps your place.`, 'Roadmaps')}
       <p class="acts" data-next hidden></p>
       <dl class="stat"><div class="hot"><dt>steps done</dt><dd data-total="done"></dd></div><div><dt>learning now</dt><dd data-total="learning"></dd></div><div><dt>paths</dt><dd>${D.roadmaps.length}</dd></div></dl>
       <ul class="cards">${D.roadmaps.map((r) => `<li><h2><a href="#/roadmap/${r.slug}">${esc(r.name)}</a></h2><p>${esc(r.text)}</p>${meter(r)}</li>`).join('')}</ul>
       ${rule('Keep your progress safe')}<p class="note">Progress and your reading list are kept in this browser only. Save a copy before you clear it or change computers.</p>
       <p class="acts"><button type="button" class="button small" id="backup">Save a copy</button><label class="link filepick">Load a copy<input type="file" id="restore" accept="application/json,.json"></label><span id="restored" role="status"></span></p>
-      ${rule('Further reading')}<p class="note">These paths are Neurodial’s own. For community-made career roadmaps, see <a href="https://roadmap.sh" target="_blank" rel="noopener">roadmap.sh</a>.</p>`,
+      ${rule('Further reading')}<p class="note">These paths are Conceptdial’s own. For community-made career roadmaps, see <a href="https://roadmap.sh" target="_blank" rel="noopener">roadmap.sh</a>.</p>`,
     ready: (root) => {
       paint(root);
       root.querySelector('#backup').addEventListener('click', () => {
         const a = document.createElement('a'), url = URL.createObjectURL(new Blob([progress.backup()], { type: 'application/json' }));
-        a.href = url; a.download = 'neurodial-progress.json'; a.click();
+        a.href = url; a.download = 'conceptdial-progress.json'; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
       root.querySelector('#restore').addEventListener('change', async (e) => {
         const say = root.querySelector('#restored'), [file] = e.target.files;
         if (!file) return;
-        try { const n = progress.restore(await file.text()); say.textContent = `Loaded ${plural(n.steps, 'step')} and ${plural(n.papers, 'saved paper')}.`; paint(root); document.dispatchEvent(new Event('neurodial:saved')); }
-        catch { say.textContent = 'That file is not a Neurodial copy, so nothing was changed.'; }
+        try { const n = progress.restore(await file.text()); say.textContent = `Loaded ${plural(n.steps, 'step')} and ${plural(n.papers, 'saved paper')}.`; paint(root); document.dispatchEvent(new Event('conceptdial:saved')); }
+        catch { say.textContent = 'That file is not a Conceptdial copy, so nothing was changed.'; }
         e.target.value = '';
       });
     },
@@ -320,17 +320,17 @@ export const pages = {
 
   about: () => ({
     title: 'About',
-    html: `<div class="narrow">${head('Every AI concept, mapped to the papers behind it.', `Neurodial is a map of ${D.concepts.length} concepts in AI and machine learning and ${fmt(papers.length)} of the most cited papers about them. Open a field, pick a concept, and go straight to the source.`)}
-      ${rule('How to read the map')}<ul><li>The dial reads clockwise, like a speedometer. Each round hub is a field and each bar beyond it is a concept. Open one and every dot is a paper. Brighter dots are cited more, and colored dots are landmarks.</li><li>The lines inside the dial join fields that share papers. Thicker lines mean more shared papers.</li><li>The Labs view files every lab under a letter. Open one to see what it published, field by field.</li><li>The Years view runs from the first neuron model to today. Open a year, then a month.</li><li>Scroll to zoom, drag to move, press <kbd>F</kbd> to search and <kbd>Esc</kbd> to step back.</li></ul>
-      ${rule('Where the data comes from')}<ul><li>Papers, citation counts, authors and institutions come from <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, which is free to reuse (CC0). This copy was built on ${esc(D.built)}.</li><li>The concepts, their explanations, the problems, the roadmaps and the choice of landmarks were written for Neurodial.</li><li>Your progress and reading list stay in your browser. Save a copy from the <a href="#/roadmaps">Roadmaps</a> page if they matter to you. See <a href="#/privacy">Privacy</a> for the details.</li><li>Papers that are on arXiv are shown inside their page, loaded straight from arXiv by your browser. Neurodial keeps no copies. The full author list and references are loaded from OpenAlex in the same way.</li><li>“Read the paper” always goes to the original on arXiv or the publisher’s site.</li></ul>
+    html: `<div class="narrow">${head('Every AI concept, mapped to the papers behind it.', `Conceptdial is a map of ${D.concepts.length} concepts in AI and machine learning and ${fmt(papers.length)} of the most cited papers about them. Open a field, pick a concept, and go straight to the source.`)}
+      ${rule('How to read the map')}<ul><li>The dial reads clockwise. Each round hub is a field and each bar beyond it is a concept. Open one and every dot is a paper. Brighter dots are cited more, and colored dots are landmarks.</li><li>The lines inside the dial join fields that share papers. Thicker lines mean more shared papers.</li><li>The Labs view files every lab under a letter. Open one to see what it published, field by field.</li><li>The Years view runs from the first neuron model to today. Open a year, then a month.</li><li>Scroll to zoom, drag to move, press <kbd>F</kbd> to search and <kbd>Esc</kbd> to step back.</li></ul>
+      ${rule('Where the data comes from')}<ul><li>Papers, citation counts, authors and institutions come from <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, which is free to reuse (CC0). This copy was built on ${esc(D.built)}.</li><li>The concepts, their explanations, the problems, the roadmaps and the choice of landmarks were written for Conceptdial.</li><li>Your progress and reading list stay in your browser. Save a copy from the <a href="#/roadmaps">Roadmaps</a> page if they matter to you. See <a href="#/privacy">Privacy</a> for the details.</li><li>Papers that are on arXiv are shown inside their page, loaded straight from arXiv by your browser. Conceptdial keeps no copies. The full author list and references are loaded from OpenAlex in the same way.</li><li>“Read the paper” always goes to the original on arXiv or the publisher’s site.</li></ul>
       ${rule('What it does not do')}<ul><li>It is not every AI paper. It holds the most cited papers of each year, so very new and niche work is thin.</li><li>Papers are matched to concepts by the words in their titles and abstracts. Some are filed imperfectly.</li><li>Citation counts and dates are as OpenAlex reports them. Where only a year is known, the month is left out.</li></ul>
       <p><a href="#/">Open the map</a> · <a href="#/browse">Browse as a list</a></p></div>`,
   }),
 
   privacy: () => ({
     title: 'Privacy',
-    html: `<div class="narrow">${head('Privacy', 'Neurodial has no accounts, no ads, no analytics and no cookies of its own. What you save stays in your browser.')}
-      ${rule('What is kept, and where')}<ul><li>Your reading list, your progress on the roadmaps and your theme are kept in this browser’s storage. They are not sent to Neurodial, and nobody else can see them.</li><li>Clearing this site’s data in your browser deletes them for good. The <a href="#/roadmaps">Roadmaps</a> page can save a copy to a file first.</li></ul>
+    html: `<div class="narrow">${head('Privacy', 'Conceptdial has no accounts, no ads, no analytics and no cookies of its own. What you save stays in your browser.')}
+      ${rule('What is kept, and where')}<ul><li>Your reading list, your progress on the roadmaps and your theme are kept in this browser’s storage. They are not sent to Conceptdial, and nobody else can see them.</li><li>Clearing this site’s data in your browser deletes them for good. The <a href="#/roadmaps">Roadmaps</a> page can save a copy to a file first.</li></ul>
       ${rule('Who your browser contacts')}<p>Like any website, these services receive your IP address and browser details when your browser asks them for something.</p><ul><li><strong>Cloudflare</strong> hosts the site and handles every visit. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Its privacy policy</a></li><li><strong>Google Fonts</strong> supplies the typeface on every visit. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Its privacy policy</a></li><li><strong>OpenAlex</strong> supplies authors and references when you open a paper’s page, so it can tell which paper was looked up. <a href="https://openalex.org/privacy" target="_blank" rel="noopener">Its privacy policy</a></li><li><strong>arXiv</strong> supplies the PDF when a paper is shown inside its page. <a href="https://info.arxiv.org/help/policies/privacy_policy.html" target="_blank" rel="noopener">Its privacy policy</a></li></ul>
       ${rule('Questions and changes')}<p>Ask by opening an issue on <a href="https://github.com/PulkitTiwari87/Neurodial/issues" target="_blank" rel="noopener">GitHub</a>. If the site starts to store anything about you, this page will say so first. Last updated 26 December 2026.</p></div>`,
   }),

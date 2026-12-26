@@ -108,7 +108,7 @@ function render() {
     const { title, html, ready, original } = page(next.arg);
     $('#original').hidden = !original;
     if (original) $('#original').href = original;
-    document.title = `${title} · Neurodial`;
+    document.title = `${title} · Conceptdial`;
     $('#page').innerHTML = html;
     ready?.($('#page'));
     if (state.page !== next.page || state.arg !== next.arg) scrollTo(0, 0);
@@ -122,7 +122,7 @@ function render() {
   if (key !== listKey) { Object.assign(list, { sort: 'cites', only: 'all', from: 0, shown: 40 }); listKey = key; }
   state = next;
   state.deeper = deeper;
-  document.title = next.trail.length > 1 ? `${next.trail.at(-1)[0]} · Neurodial` : 'Neurodial: every AI concept, mapped to the papers behind it';
+  document.title = next.trail.length > 1 ? `${next.trail.at(-1)[0]} · Conceptdial` : 'Conceptdial: every AI concept, mapped to the papers behind it';
   document.body.classList.toggle('open', next.trail.length > 1);
   chrome();
   panel();
@@ -317,8 +317,8 @@ document.addEventListener('change', (e) => {
   paint(document);
 });
 // Another tab changed something: show it here too.
-addEventListener('storage', (e) => { if (e.key === 'neurodial.progress') { progress.read(); paint(document); } });
-document.addEventListener('neurodial:saved', () => countSaved());
+addEventListener('storage', (e) => { if (e.key === 'conceptdial.progress') { progress.read(); paint(document); } });
+document.addEventListener('conceptdial:saved', () => countSaved());
 document.addEventListener('keydown', (e) => {
   if (box.open || $('#themes').matches(':popover-open') || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, select, textarea')) return;
   if (e.key.toLowerCase() === 'f') { e.preventDefault(); openSearch(); }
@@ -337,7 +337,7 @@ wear(root.dataset.theme);
 themes.innerHTML = `<fieldset><legend>Theme</legend>${Object.entries(THEMES).map(([k, name]) => `<label><input type="radio" name="theme" value="${k}"${k === root.dataset.theme ? ' checked' : ''}><i data-theme="${k}"></i>${name}</label>`).join('')}</fieldset>`;
 themes.addEventListener('change', (e) => {
   wear(e.target.value);
-  try { localStorage.setItem('neurodial.theme', e.target.value); } catch { /* not remembered */ }
+  try { localStorage.setItem('conceptdial.theme', e.target.value); } catch { /* not remembered */ }
 });
 themes.addEventListener('toggle', (e) => { if (e.newState === 'open') themes.querySelector(':checked').focus(); });
 

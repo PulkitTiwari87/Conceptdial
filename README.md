@@ -1,4 +1,4 @@
-# Neurodial
+# Conceptdial
 
 A zoomable map of AI and machine learning: 302 concepts in 21 fields, linked to about 17,900 of the most cited papers.
 

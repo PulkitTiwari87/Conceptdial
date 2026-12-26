@@ -1,4 +1,4 @@
-# Neurodial's own learning paths. Edit freely, then run: node scripts/build-data.mjs
+# Conceptdial's own learning paths. Edit freely, then run: node scripts/build-data.mjs
 #
 #   ## Path name | what you can do at the end
 #   -- Stage name

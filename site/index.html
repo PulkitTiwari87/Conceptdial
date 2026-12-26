@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neurodial: every AI concept, mapped to the papers behind it</title>
+<title>Conceptdial: every AI concept, mapped to the papers behind it</title>
 <meta name="description" content="A zoomable map of AI and machine learning: 300 concepts, each linked to the research papers behind it.">
 <meta name="theme-color" content="#000000">
 <script>
-// Saved data from when the site was called Guider moves to the new name once.
-try { for (const k of ['theme', 'reading-list', 'progress']) { const old = localStorage.getItem('guider.' + k); if (old === null) continue; if (localStorage.getItem('neurodial.' + k) === null) localStorage.setItem('neurodial.' + k, old); localStorage.removeItem('guider.' + k); } } catch {}
-try { const t = localStorage.getItem('neurodial.theme'); if (/^[a-z]+$/.test(t)) document.documentElement.dataset.theme = t; } catch {}
+// Saved data from the site's earlier names, Neurodial and Guider, moves to the new name once. The newest wins.
+try { for (const k of ['theme', 'reading-list', 'progress']) for (const was of ['neurodial.', 'guider.']) { const old = localStorage.getItem(was + k); if (old === null) continue; if (localStorage.getItem('conceptdial.' + k) === null) localStorage.setItem('conceptdial.' + k, old); localStorage.removeItem(was + k); } } catch {}
+try { const t = localStorage.getItem('conceptdial.theme'); if (/^[a-z]+$/.test(t)) document.documentElement.dataset.theme = t; } catch {}
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000'/%3E%3Cpath d='M7 18a7.5 7.5 0 1 1 10 0' fill='none' stroke='%23e6fff0' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M12 12.5l3-4.2' stroke='%231fe07a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000'/%3E%3Cg fill='none' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M3.5 12A8.5 8.5 0 1 1 12 20.5' stroke='%23e6fff0'/%3E%3Cpath d='M8.4 12A3.6 3.6 0 1 1 12 15.6' stroke='%231fe07a'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600&display=swap">
@@ -20,9 +20,9 @@ try { const t = localStorage.getItem('neurodial.theme'); if (/^[a-z]+$/.test(t))
 </head>
 <body class="loading">
 <header>
-  <a class="brand" href="#/" aria-label="Neurodial, open the map">
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="3" y1="4" x2="21" y2="20"><stop/><stop offset=".45"/><stop offset=".7"/></linearGradient><path d="M5.64 18.86A9 9 0 1 1 18.36 18.86" fill="none" stroke-width="2.6" stroke-linecap="round"/><path d="M12 12.5l4-5.5" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12.5" r="2.2" fill="var(--accent)" stroke="none"/></svg>
-    <span>Neurodial</span>
+  <a class="brand" href="#/" aria-label="Conceptdial, open the map">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="3" y1="4" x2="21" y2="20"><stop/><stop offset=".45"/><stop offset=".7"/></linearGradient><path d="M2.6 12A9.4 9.4 0 1 1 12 21.4" fill="none" stroke-width="2.6" stroke-linecap="round"/><path d="M7.8 12A4.2 4.2 0 1 1 12 16.2" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <span>Conceptdial</span>
   </a>
   <nav id="nav" aria-label="Main"></nav>
   <div class="tools">
@@ -60,6 +60,6 @@ try { const t = localStorage.getItem('neurodial.theme'); if (/^[a-z]+$/.test(t))
   <p class="keys"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open</p>
 </dialog>
 <p id="loading" role="status">Drawing the map…</p>
-<noscript><p>Neurodial draws its map with JavaScript. Turn it on to continue.</p></noscript>
+<noscript><p>Conceptdial draws its map with JavaScript. Turn it on to continue.</p></noscript>
 </body>
 </html>

@@ -1,16 +1,6 @@
 /* Themes. The map reads its colors from here too, and each swatch in the theme menu wears its own block.
    To add one: a block here, and a line in THEMES in js/main.js. */
-:root, [data-theme=black] {
-  --bg: #000; --raise: #0d1220; --line: #1b2540; --ink: #e8eeff; --dim: #8b98b8; --accent: #2f7dff;
-  --edge: #2a3a66; --thumb: #26365f; --badge: #071a47; --badge-edge: #1f4fb8; --bars: #3f7cf0; --dots: #33477a;
-  --sheet: #060a14; --over: #0c1428; --pick: #0f2047; --off: #64718f;
-}
-[data-theme=midnight] {
-  --bg: #0a1020; --raise: #131c34; --line: #24304f; --ink: #dce7ff; --dim: #8a9abf; --accent: #ffb224;
-  --edge: #3a4a75; --thumb: #35456e; --badge: #1c2a4c; --badge-edge: #4a5d8f; --bars: #8ea3d4; --dots: #44557f;
-  --sheet: #0d1529; --over: #121c35; --pick: #1b2747; --off: #66759a;
-}
-[data-theme=green] {
+:root, [data-theme=green] {
   --bg: #000000; --raise: #0a110d; --line: #14221a; --ink: #e6fff0; --dim: #7c9b8a; --accent: #1fe07a;
   --edge: #264132; --thumb: #223a2d; --badge: #062d18; --badge-edge: #138649; --bars: #1abe68; --dots: #2d4d3c;
   --sheet: #060a07; --over: #0e1813; --pick: #062816; --off: #738078;
@@ -30,11 +20,6 @@
   --edge: #492e2f; --thumb: #41292a; --badge: #371113; --badge-edge: #9b2f34; --bars: #da4249; --dots: #553637;
   --sheet: #0f0809; --over: #1e1213; --pick: #321011; --off: #827777;
 }
-[data-theme=gold] {
-  --bg: #040300; --raise: #15120a; --line: #262214; --ink: #fff6df; --dim: #9e957a; --accent: #f2c230;
-  --edge: #463e27; --thumb: #3f3823; --badge: #34290a; --badge-edge: #93761d; --bars: #cea529; --dots: #52492e;
-  --sheet: #0e0c06; --over: #1d190e; --pick: #2f2509; --off: #827d70;
-}
 [data-theme=pink] {
   --bg: #060205; --raise: #170e14; --line: #291a23; --ink: #ffeaf6; --dim: #a08595; --accent: #ff5cb8;
   --edge: #492f3f; --thumb: #422a38; --badge: #381429; --badge-edge: #9b3870; --bars: #da4f9d; --dots: #563849;
@@ -45,22 +30,11 @@
   --edge: #493527; --thumb: #413022; --badge: #371c08; --badge-edge: #9b4f17; --bars: #da6e20; --dots: #553f2e;
   --sheet: #0f0a06; --over: #1e160e; --pick: #321a07; --off: #827a72;
 }
-[data-theme=mono] {
-  --bg: #000000; --raise: #111111; --line: #232323; --ink: #f2f2f2; --dim: #979797; --accent: #ffffff;
-  --edge: #434343; --thumb: #3c3c3c; --badge: #333333; --badge-edge: #999999; --bars: #d9d9d9; --dots: #4f4f4f;
-  --sheet: #0a0a0a; --over: #191919; --pick: #2e2e2e; --off: #797979;
-}
-[data-theme=light] {
-  --bg: #f7f9fd; --raise: #e7ebf4; --line: #d7ddea; --ink: #101828; --dim: #5b667e; --accent: #1557d6;
-  --edge: #b9c4d9; --thumb: #c0cadd; --badge: #cad9f5; --badge-edge: #6f98e6; --bars: #376fdc; --dots: #aebad2;
-  --sheet: #eef1f8; --over: #e0e5f0; --pick: #cedcf6; --off: #6b7280;
-}
 :root {
   --mono: "Spline Sans Mono", ui-monospace, Consolas, monospace;
   --panel: clamp(300px, 23vw, 400px);
   color-scheme: dark; scrollbar-color: var(--thumb) transparent;
 }
-:root[data-theme=light] { color-scheme: light; }
 /* Brushed metal, cast from each theme's own ink and accent: fine vertical grain over a light-dark-light sheen.
    Text sits on it in --bg, so no stop comes closer to --bg than is still easy to read. */
 :root, [data-theme] {
@@ -69,7 +43,6 @@
   --metal: var(--grain), linear-gradient(172deg, color-mix(in srgb, var(--accent) 55%, var(--ink)), var(--accent) 36%, color-mix(in srgb, var(--accent) 68%, var(--ink)) 54%, var(--accent) 100%);
   --rim: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -1px 0 rgb(0 0 0 / .28);
 }
-[data-theme=mono] { --metal: var(--grain), linear-gradient(172deg, #fff, #b4b4b4 36%, #f4f4f4 54%, #9c9c9c 100%); }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 body { background: var(--bg); color: var(--ink); font: 400 15px/1.5 "Spline Sans", system-ui, sans-serif; }
@@ -118,8 +91,6 @@ header > * { pointer-events: auto; }
 #themes label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
 #themes input { position: absolute; opacity: 0; pointer-events: none; }
 #themes i { width: 18px; height: 18px; flex: none; }
-/* Black and white has no accent hue, so what is active is underlined. */
-[data-theme=mono] :is(.label.hot b, .label:hover b, .label.shared b, .rows a:hover span, .papers a:hover b, .lines a:hover b, .bars a:hover, .index a:hover) { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Map */
 #map { position: fixed; inset: 0; overflow: hidden; }
@@ -331,7 +302,9 @@ dialog::backdrop { background: color-mix(in srgb, var(--bg) 80%, transparent); }
 .loading #loading { display: grid; place-items: center; position: fixed; inset: 0; background: var(--bg); color: var(--dim); font: 400 13px var(--mono); }
 
 /* Phones: the map on top, the panel underneath */
-@media (max-width: 1040px) { header { padding: 0 20px; } .page header { grid-template-columns: auto auto 1fr; } .page .brand span { display: none; } #stats { display: none; } }
+@media (max-width: 1280px) { .page header { grid-template-columns: auto auto 1fr; } .page .brand span { display: none; } }
+@media (max-width: 1040px) { header { padding: 0 20px; } #stats { display: none; } }
+@media (max-width: 900px) { .tools #original { display: none; } } /* the page has the same button below its title */
 @media (max-width: 720px) {
   header, .page header { height: auto; padding: 14px 16px 10px; grid-template-columns: 1fr auto; gap: 10px; }
   .brand, .page .brand { grid-area: 1 / 1; justify-self: start; gap: 9px; font-size: 17px; letter-spacing: .16em; }
@@ -340,7 +313,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--bg) 80%, transparent); }
   .tools > * { padding: 7px 10px; }
   #themes { inset: 58px 16px auto auto; }
   .tools kbd, .tools #original { display: none; }
-  .open .brand { letter-spacing: .06em; }
+  .open .brand span { display: none; }
   #nav { grid-column: 1 / -1; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .tabs a { padding: 7px 12px; white-space: nowrap; }
   .page #nav a { padding: 7px 10px; }

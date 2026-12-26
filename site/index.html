@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guider: every AI concept, mapped to the papers behind it</title>
+<title>Neurodial: every AI concept, mapped to the papers behind it</title>
 <meta name="description" content="A zoomable map of AI and machine learning: 300 concepts, each linked to the research papers behind it.">
 <meta name="theme-color" content="#000000">
-<script>try { const t = localStorage.getItem('guider.theme'); if (/^[a-z]+$/.test(t)) document.documentElement.dataset.theme = t; } catch {}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000'/%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23e8eeff' stroke-width='1.6'/%3E%3Cpath d='M16 8l-2.6 5.4L8 16l2.6-5.4z' fill='%232f7dff'/%3E%3C/svg%3E">
+<script>
+// Saved data from when the site was called Guider moves to the new name once.
+try { for (const k of ['theme', 'reading-list', 'progress']) { const old = localStorage.getItem('guider.' + k); if (old === null) continue; if (localStorage.getItem('neurodial.' + k) === null) localStorage.setItem('neurodial.' + k, old); localStorage.removeItem('guider.' + k); } } catch {}
+try { const t = localStorage.getItem('neurodial.theme'); if (/^[a-z]+$/.test(t)) document.documentElement.dataset.theme = t; } catch {}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000'/%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23e6fff0' stroke-width='1.6'/%3E%3Cpath d='M16 8l-2.6 5.4L8 16l2.6-5.4z' fill='%231fe07a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600&display=swap">
@@ -17,9 +21,9 @@
 <body class="loading">
 <header>
   <nav id="nav" aria-label="Main"></nav>
-  <a class="brand" href="#/" aria-label="Guider, open the map">
+  <a class="brand" href="#/" aria-label="Neurodial, open the map">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="3" y1="1" x2="21" y2="23"><stop/><stop offset=".45"/><stop offset=".7"/></linearGradient><circle cx="12" cy="12" r="9" fill="none" stroke-width="1.4"/><path d="M12 .8v4M12 19.2v4M.8 12h4M19.2 12h4" stroke-width="1.4"/><path d="M16 8l-2.6 5.4L8 16l2.6-5.4z" fill="var(--accent)" stroke="none"/></svg>
-    <span>GUIDER</span>
+    <span>NEURODIAL</span>
   </a>
   <div class="tools">
     <a id="original" target="_blank" rel="noopener" hidden>Read the paper</a>
@@ -60,6 +64,6 @@
   <p class="keys"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open</p>
 </dialog>
 <p id="loading" role="status">Drawing the map…</p>
-<noscript><p>Guider draws its map with JavaScript. Turn it on to continue.</p></noscript>
+<noscript><p>Neurodial draws its map with JavaScript. Turn it on to continue.</p></noscript>
 </body>
 </html>

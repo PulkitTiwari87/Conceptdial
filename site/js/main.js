@@ -110,7 +110,7 @@ function render() {
     const { title, html, ready, original } = page(next.arg);
     $('#original').hidden = !original;
     if (original) $('#original').href = original;
-    document.title = `${title} · Guider`;
+    document.title = `${title} · Neurodial`;
     $('#page').innerHTML = html;
     ready?.($('#page'));
     if (state.page !== next.page || state.arg !== next.arg) scrollTo(0, 0);
@@ -124,7 +124,7 @@ function render() {
   if (key !== listKey) { Object.assign(list, { sort: 'cites', only: 'all', from: 0, shown: 40 }); listKey = key; }
   state = next;
   state.deeper = deeper;
-  document.title = next.trail.length > 1 ? `${next.trail.at(-1)[0]} · Guider` : 'Guider: every AI concept, mapped to the papers behind it';
+  document.title = next.trail.length > 1 ? `${next.trail.at(-1)[0]} · Neurodial` : 'Neurodial: every AI concept, mapped to the papers behind it';
   document.body.classList.toggle('open', next.trail.length > 1);
   chrome();
   panel();
@@ -151,6 +151,9 @@ function chrome() {
   $('#nav').innerHTML = page ? TABS.map((t) => link(t, t[1] === `#/${page}` || t[1] === `#/${page}s`)).join('')
     : trail.length === 1 ? Object.entries(MODES).map(([m, v]) => link([v.name, hrefOf(m)], m === mode)).join('')
       : trail.map(([name, href], i) => (i === trail.length - 1 ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${href}">${esc(name)}</a><i>/</i>`)).join('');
+  // On a phone the row scrolls sideways: keep the current tab in sight.
+  const now = $('#nav [aria-current]');
+  if (page && now) $('#nav').scrollLeft = now.offsetLeft - ($('#nav').clientWidth - now.offsetWidth) / 2;
   $('#back').hidden = Boolean(page) || trail.length === 1;
   countSaved();
   if (page) return;
@@ -316,8 +319,8 @@ document.addEventListener('change', (e) => {
   paint(document);
 });
 // Another tab changed something: show it here too.
-addEventListener('storage', (e) => { if (e.key === 'guider.progress') { progress.read(); paint(document); } });
-document.addEventListener('guider:saved', () => countSaved());
+addEventListener('storage', (e) => { if (e.key === 'neurodial.progress') { progress.read(); paint(document); } });
+document.addEventListener('neurodial:saved', () => countSaved());
 document.addEventListener('keydown', (e) => {
   if (box.open || $('#themes').matches(':popover-open') || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, select, textarea')) return;
   if (e.key.toLowerCase() === 'f') { e.preventDefault(); openSearch(); }
@@ -325,10 +328,10 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ---------- theme ----------
-const THEMES = { black: 'Black and electric blue', midnight: 'Midnight blue and amber', green: 'Black and green', cyan: 'Black and cyan', violet: 'Black and violet', crimson: 'Black and red', gold: 'Black and gold', pink: 'Black and pink', orange: 'Black and orange', mono: 'Black and white', light: 'White and blue' };
+const THEMES = { green: 'Black and green', cyan: 'Black and cyan', violet: 'Black and violet', crimson: 'Black and red', pink: 'Black and pink', orange: 'Black and orange' };
 const root = document.documentElement, themes = $('#themes');
 function wear(name) {
-  root.dataset.theme = name in THEMES ? name : 'black';
+  root.dataset.theme = name in THEMES ? name : 'green';
   $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
   readColors(); if (stage) stage.dirty = true;
 }
@@ -336,7 +339,7 @@ wear(root.dataset.theme);
 themes.innerHTML = `<fieldset><legend>Theme</legend>${Object.entries(THEMES).map(([k, name]) => `<label><input type="radio" name="theme" value="${k}"${k === root.dataset.theme ? ' checked' : ''}><i data-theme="${k}"></i>${name}</label>`).join('')}</fieldset>`;
 themes.addEventListener('change', (e) => {
   wear(e.target.value);
-  try { localStorage.setItem('guider.theme', e.target.value); } catch { /* not remembered */ }
+  try { localStorage.setItem('neurodial.theme', e.target.value); } catch { /* not remembered */ }
 });
 themes.addEventListener('toggle', (e) => { if (e.newState === 'open') themes.querySelector(':checked').focus(); });
 

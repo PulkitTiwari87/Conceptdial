@@ -4,7 +4,7 @@
 const TAU = Math.PI * 2;
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 const R = { hub: 172, fan: 240, arc: 392, ring: 401, label: 424 };
-let INK, ACCENT, BG, BADGE, PLAIN, SHINE;
+let INK, ACCENT, BG, BADGE, SHINE;
 /** Brushed-metal ring: the light catches it at two sides. */
 function sheen(c, x, y, rgb, on) {
   const g = c.createConicGradient(-2.2, x, y);
@@ -22,10 +22,8 @@ export function readColors() {
   const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim();
   const rgb = (hex) => (hex.length === 4 ? [...hex.slice(1)].map((c) => c + c) : hex.slice(1).match(/../g)).map((h) => parseInt(h, 16)).join(',');
   INK = rgb(v('--ink')); ACCENT = rgb(v('--accent')); BG = v('--bg'); BADGE = rgb(v('--badge-edge'));
-  // Accent and ink nearly the same (black and white): landmarks get a ring instead of a color.
   const [a, i] = [ACCENT, INK].map((s) => s.split(',').map(Number));
   SHINE = a.map((n, k) => Math.round(n * 0.4 + i[k] * 0.6)).join(',');
-  PLAIN = a.every((n, k) => Math.abs(n - i[k]) < 40);
 }
 const MONO = '"Spline Sans Mono", ui-monospace, monospace';
 
@@ -439,11 +437,6 @@ export class Stage {
         c.moveTo(x + ax - ay, y + ay + ax); c.lineTo(x - ax - ay, y - ay + ax); c.lineTo(x - ax + ay, y - ay - ax); c.lineTo(x + ax + ay, y + ay - ax); c.closePath();
       }
       c.fill();
-      if (PLAIN && t && i === 3) {
-        c.beginPath();
-        for (const j of list) { const [x, y] = this.cell(st, j, t), r = big * 0.95; c.moveTo(x + r, y); c.arc(x, y, r, 0, TAU); }
-        c.strokeStyle = `rgba(${INK},${on})`; c.lineWidth = 1.2 / cam.k; c.stroke();
-      }
     });
     if (t) for (const id of new Set([chosen, over])) {
       const j = st.papers.indexOf(id);

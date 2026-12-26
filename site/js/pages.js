@@ -87,25 +87,25 @@ export function paint(root) {
 export const pages = {
   roadmaps: () => ({
     title: 'Roadmaps',
-    html: `${head('Learn AI in order', `${D.roadmaps.length} paths through the concepts on the map, from first principles to running a model for real. Mark what you know, and Guider keeps your place.`, 'Roadmaps')}
+    html: `${head('Learn AI in order', `${D.roadmaps.length} paths through the concepts on the map, from first principles to running a model for real. Mark what you know, and Neurodial keeps your place.`, 'Roadmaps')}
       <p class="acts" data-next hidden></p>
       <dl class="stat"><div class="hot"><dt>steps done</dt><dd data-total="done"></dd></div><div><dt>learning now</dt><dd data-total="learning"></dd></div><div><dt>paths</dt><dd>${D.roadmaps.length}</dd></div></dl>
       <ul class="cards">${D.roadmaps.map((r) => `<li><h2><a href="#/roadmap/${r.slug}">${esc(r.name)}</a></h2><p>${esc(r.text)}</p>${meter(r)}</li>`).join('')}</ul>
       ${rule('Keep your progress safe')}<p class="note">Progress and your reading list are kept in this browser only. Save a copy before you clear it or change computers.</p>
       <p class="acts"><button type="button" class="button small" id="backup">Save a copy</button><label class="link filepick">Load a copy<input type="file" id="restore" accept="application/json,.json"></label><span id="restored" role="status"></span></p>
-      ${rule('Further reading')}<p class="note">These paths are Guider’s own. For community-made career roadmaps, see <a href="https://roadmap.sh" target="_blank" rel="noopener">roadmap.sh</a>.</p>`,
+      ${rule('Further reading')}<p class="note">These paths are Neurodial’s own. For community-made career roadmaps, see <a href="https://roadmap.sh" target="_blank" rel="noopener">roadmap.sh</a>.</p>`,
     ready: (root) => {
       paint(root);
       root.querySelector('#backup').addEventListener('click', () => {
         const a = document.createElement('a'), url = URL.createObjectURL(new Blob([progress.backup()], { type: 'application/json' }));
-        a.href = url; a.download = 'guider-progress.json'; a.click();
+        a.href = url; a.download = 'neurodial-progress.json'; a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
       root.querySelector('#restore').addEventListener('change', async (e) => {
         const say = root.querySelector('#restored'), [file] = e.target.files;
         if (!file) return;
-        try { const n = progress.restore(await file.text()); say.textContent = `Loaded ${plural(n.steps, 'step')} and ${plural(n.papers, 'saved paper')}.`; paint(root); document.dispatchEvent(new Event('guider:saved')); }
-        catch { say.textContent = 'That file is not a Guider copy, so nothing was changed.'; }
+        try { const n = progress.restore(await file.text()); say.textContent = `Loaded ${plural(n.steps, 'step')} and ${plural(n.papers, 'saved paper')}.`; paint(root); document.dispatchEvent(new Event('neurodial:saved')); }
+        catch { say.textContent = 'That file is not a Neurodial copy, so nothing was changed.'; }
         e.target.value = '';
       });
     },
@@ -320,9 +320,9 @@ export const pages = {
 
   about: () => ({
     title: 'About',
-    html: `<div class="narrow">${head('Every AI concept, mapped to the papers behind it.', `Guider is a map of ${D.concepts.length} concepts in AI and machine learning and ${fmt(papers.length)} of the most cited papers about them. Open a field, pick a concept, and go straight to the source.`)}
+    html: `<div class="narrow">${head('Every AI concept, mapped to the papers behind it.', `Neurodial is a map of ${D.concepts.length} concepts in AI and machine learning and ${fmt(papers.length)} of the most cited papers about them. Open a field, pick a concept, and go straight to the source.`)}
       ${rule('How to read the map')}<ul><li>Each node on the inner ring is a field. Each strip beyond it is a concept, and each dot in a strip is one paper. Brighter dots are cited more, and colored dots are landmarks.</li><li>Lines through the middle join fields that share papers. Thicker lines mean more shared papers.</li><li>The Labs view files every lab under a letter. Open one to see what it published, field by field.</li><li>The Years view runs from the first neuron model to today. Open a year, then a month.</li><li>Scroll to zoom, drag to move, press <kbd>F</kbd> to search and <kbd>Esc</kbd> to step back.</li></ul>
-      ${rule('Where the data comes from')}<ul><li>Papers, citation counts, authors and institutions come from <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, which is free to reuse (CC0). This copy was built on ${esc(D.built)}.</li><li>The concepts, their explanations, the problems, the roadmaps and the choice of landmarks were written for Guider.</li><li>Your progress and reading list stay in your browser. Save a copy from the <a href="#/roadmaps">Roadmaps</a> page if they matter to you.</li><li>Papers that are on arXiv are shown inside their page, loaded straight from arXiv by your browser. Guider keeps no copies. The full author list and references are loaded from OpenAlex in the same way.</li><li>“Read the paper” always goes to the original on arXiv or the publisher’s site.</li></ul>
+      ${rule('Where the data comes from')}<ul><li>Papers, citation counts, authors and institutions come from <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, which is free to reuse (CC0). This copy was built on ${esc(D.built)}.</li><li>The concepts, their explanations, the problems, the roadmaps and the choice of landmarks were written for Neurodial.</li><li>Your progress and reading list stay in your browser. Save a copy from the <a href="#/roadmaps">Roadmaps</a> page if they matter to you.</li><li>Papers that are on arXiv are shown inside their page, loaded straight from arXiv by your browser. Neurodial keeps no copies. The full author list and references are loaded from OpenAlex in the same way.</li><li>“Read the paper” always goes to the original on arXiv or the publisher’s site.</li></ul>
       ${rule('What it does not do')}<ul><li>It is not every AI paper. It holds the most cited papers of each year, so very new and niche work is thin.</li><li>Papers are matched to concepts by the words in their titles and abstracts. Some are filed imperfectly.</li><li>Citation counts and dates are as OpenAlex reports them. Where only a year is known, the month is left out.</li></ul>
       <p><a href="#/">Open the map</a> · <a href="#/browse">Browse as a list</a></p></div>`,
   }),

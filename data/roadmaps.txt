@@ -1,0 +1,258 @@
+# Guider's own learning paths. Edit freely, then run: node scripts/build-data.mjs
+#
+#   ## Path name | what you can do at the end
+#   -- Stage name
+#   Concept name                              a step that is a concept from concepts.txt (spelled the same)
+#   + Step name | explanation | concept; ...  a practical step with its own text, and the concepts closest to it
+#
+# A concept can be in several paths: its progress is shared between them.
+# The build stops if a concept name does not exist. Renaming a step resets its progress.
+
+## Machine learning foundations | Frame a problem, train a model on it, and tell whether it learned anything real.
+-- Ask the right question
++ Turn a question into a prediction | Decide what goes in, what should come out, and what a wrong answer costs. Write down the simple rule you have to beat. | Loss functions; Multi-label classification
++ Prepare the data | Collect, clean and label examples, then look at them by hand. Most model problems are data problems found late. | Datasets and benchmarks; Feature selection
++ Split before you look | Keep separate sets for training, choosing and final testing. Anything that leaks between them makes results look better than they are. | Overfitting; Generalization bounds
+-- First models
+Linear regression
+Logistic regression
+Decision trees
+K-nearest neighbors
+Naive Bayes
+-- Why models fail
+Overfitting
+Bias-variance tradeoff
+Curse of dimensionality
+Class imbalance
++ Choose a score that matches the cost | Accuracy hides rare mistakes. Learn precision, recall and ranking scores, and pick the one that tracks the harm you care about. | Class imbalance; Calibration
+-- Stronger models for tables
+Random forest
+Gradient boosting
+Support vector machine
+Ensemble learning
+-- Finding structure without labels
+K-means
+Principal component analysis
+t-SNE and UMAP
+Anomaly detection
+
+## Deep learning | Build and train neural networks, and fix them when they will not learn.
+-- The machinery
+Perceptron
+Activation functions
+Loss functions
+Backpropagation
+Stochastic gradient descent
+-- Making training work
+Weight initialization
+Vanishing gradients
+Adaptive optimizers
+Learning rate schedules
+Batch normalization
+Residual connections
++ Debug a network that will not learn | First make it memorize ten examples. If it cannot, the bug is in the code or the data, not in the size of the model. | Loss landscape; Vanishing gradients
+-- Keeping it honest
+Dropout
+Weight decay
+Early stopping
+Data augmentation
+-- The main shapes
+Convolutional neural networks
+Long short-term memory
+Encoder-decoder
+Attention mechanism
+Transformer
+-- Using what others trained
+Deep learning frameworks
+Representation learning
+Transfer learning
+Self-supervised learning
+
+## Large language models | Know how language models are built, adapt one to your task, and measure whether it helps.
+-- From words to numbers
+Tokenization
+Word embeddings
+Language modeling
+-- The architecture
+Attention mechanism
+Self-attention
+Positional encoding
+Transformer
+BERT and masked pretraining
+-- Scale
+Large language models
+Scaling laws
+Mixture of experts
+Long-context models
+-- Teaching it to help
+Instruction tuning
+RLHF
+LoRA and adapters
+-- Using one well
+Prompt engineering
+In-context learning
+Chain-of-thought reasoning
+Retrieval-augmented generation
+-- Knowing when it is wrong
+Hallucination
+LLM evaluation
++ Write your own test set | Gather fifty real questions with answers you trust, and run them on every change. Public scores rarely predict how a model does on your task. | LLM evaluation; Datasets and benchmarks
+LLM serving
+
+## AI agents | Build systems that plan, use tools and finish tasks, without losing control of them.
+-- What an agent is
+Intelligent agents
+Large language models
+LLM agents
+-- Thinking in steps
+Prompt engineering
+Chain-of-thought reasoning
+Automated planning
+Test-time compute
+-- Acting on the world
+Tool use
++ Design a tool a model can use | Give each tool one job, a clear name, few inputs and error messages that say what to do next. The model only knows what the description tells it. | Tool use; LLM agents
+Code generation
+-- Remembering
+Retrieval-augmented generation
+Long-context models
++ Decide what an agent remembers | Separate what it needs this minute from what it should keep for next time. Store little, and let people see and correct it. | Retrieval-augmented generation; Knowledge graphs
+-- Keeping control
+Hallucination
+Jailbreaks and red teaming
++ Limit what an agent may do | Give it the least access that works, ask a person before anything that cannot be undone, and stop loops with a budget. | Jailbreaks and red teaming; AI alignment
++ Test whole tasks, not single answers | Score whether the job was finished, at what cost, and how it failed. Read the full record of failed runs. | LLM evaluation; LLM agents
+-- Working in teams
++ Split work between agents | Start with one agent and add another only when a job has clearly separate parts. Give each a narrow role, and one place where results are checked and joined. | Multi-agent reinforcement learning; LLM agents
+
+## Computer vision | Teach a model to recognize, locate and measure what is in an image or video.
+-- Seeing the basics
+Edge detection
+Feature descriptors
+Convolutional neural networks
+Pooling
+Image classification
+-- Better backbones
+Residual connections
+DenseNet and Inception
+Depthwise separable convolution
+Vision transformer
+-- Finding things
+Object detection
+Semantic segmentation
+Instance segmentation
+U-Net
+Pose estimation
+-- Video and depth
+Object tracking
+Action recognition
+Optical flow
+Depth estimation
+3D reconstruction
+Neural radiance fields
+-- Making it work outside the lab
+Transfer learning
+Data augmentation
++ Label images well | Write the rules down, have two people label the same sample, and settle every disagreement before labelling the rest. | Weak supervision; Active learning
+Domain adaptation
+Vision-language models
+
+## Generative models | Understand how machines make images, sound and video, and steer what comes out.
+-- Learning to compress
+Autoencoders
+Variational autoencoders
+-- Learning by contest
+Generative adversarial networks
+Image-to-image translation
+Style transfer
+-- Other ways to model data
+Autoregressive models
+Normalizing flows
+Energy-based models
+-- Diffusion
+Diffusion models
+Flow matching
+Text-to-image generation
+Controllable generation
+-- Beyond pictures
+Video generation
+Speech synthesis
+Molecule and protein generation
+-- Using them responsibly
++ Judge generated work | No single score captures quality. Combine automatic measures with side-by-side human choices, and check for copies of the training data. | Image synthesis; Datasets and benchmarks
+Watermarking and detection
+
+## Reinforcement learning | Train an agent that learns from rewards, and know when that is the wrong tool.
+-- The problem
+Markov decision processes
+Multi-armed bandits
+Exploration
+-- Learning values
+Q-learning
+Deep Q-networks
+Deep reinforcement learning
+-- Learning behavior
+Policy gradients
+Actor-critic methods
+Proximal policy optimization
++ Design a reward | Reward the result you want, not a stand-in for it. Agents find every shortcut, so watch what they do and not only the score. | AI alignment; Policy gradients
+-- Learning with less trial and error
+Model-based reinforcement learning
+Imitation learning
+Offline reinforcement learning
+Hierarchical reinforcement learning
+-- Where it is used
+Game playing
+Multi-agent reinforcement learning
+Sim-to-real transfer
+Robot manipulation
+RLHF
+
+## Safety and trust | Explain a model, find how it breaks, and protect the people it affects.
+-- Explaining decisions
+Explainable AI
+SHAP and LIME
+Saliency and class activation maps
+Mechanistic interpretability
+-- Knowing what it does not know
+Uncertainty estimation
+Calibration
+Hallucination
+-- Attacks and defenses
+Adversarial examples
+Adversarial robustness
+Data poisoning and backdoors
+Jailbreaks and red teaming
+-- People and privacy
+Fairness
+Differential privacy
+Federated learning
+-- Steering powerful systems
+AI alignment
+RLHF
+AI ethics and governance
++ Document a model | Say what it is for, what it was trained on, where it fails and who to contact. Write it before release, while the answers are still known. | AI ethics and governance; Fairness
+
+## Models in production | Ship a model that is fast, affordable and still right a year later.
+-- Before you ship
+MLOps
++ Make results repeatable | Version the data, code and settings together, so that any result can be produced again from scratch. | MLOps; Datasets and benchmarks
++ Test the data, not only the code | Check ranges, missing values and shapes every time data arrives, and stop the run when they are off. | Anomaly detection; MLOps
+-- Making it smaller
+Model compression
+Quantization
+Pruning
+Knowledge distillation
+-- Making it fast
+Hardware acceleration
+Distributed training
+LLM serving
+Edge AI
+-- Releasing it
++ Release a little at a time | Run the new model beside the old one, then send it a small share of real traffic. Keep a way back that takes minutes. | Multi-armed bandits; MLOps
++ Compare versions fairly | Decide the measure and the sample size before you start, and do not stop early because the numbers look good. | Causal inference; Multi-armed bandits
+-- Keeping it right
++ Watch it after launch | Track inputs, outputs and outcomes. The world changes and a model does not, so decide in advance what triggers retraining. | Domain adaptation; Continual learning
+Continual learning
+Uncertainty estimation
+Green AI

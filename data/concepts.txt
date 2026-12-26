@@ -1,0 +1,367 @@
+# Families:  ## CODE | name | definition
+# Concepts:  name | aliases separated by ; | definition
+# Problems:  %% problem | description | concepts separated by ;
+# An alias with a capital letter is matched case-sensitively. A name starting with ! is not used as an alias itself.
+
+## MATH | Foundations and Theory | The mathematics that explains what learning is, when it works and what it costs.
+Bias-variance tradeoff | bias-variance; bias variance; bias/variance | Prediction error splits into error from wrong assumptions and error from sensitivity to the training sample; reducing one often raises the other.
+PAC learning | probably approximately correct; PAC-Bayes; PAC-Bayesian; PAC-learnable | A framework that asks how many examples are needed to be probably, approximately right about a concept.
+VC dimension | vapnik-chervonenkis; VC-dimension | The largest set of points a model class can label in every possible way, used as a measure of its capacity.
+Generalization bounds | generalization bound; generalization error; rademacher complexity; generalization gap | Guarantees on how far error on unseen data can sit above error on the training data.
+Universal approximation | universal approximator; universal approximators; approximation theorem | The result that a wide enough neural network can approximate any continuous function on a bounded region.
+Double descent | benign overfitting; interpolation threshold | Test error can fall, rise and then fall again as a model grows past the point where it fits its training data exactly.
+Information bottleneck | | Learning seen as squeezing an input down to only what is needed to predict the output.
+Neural tangent kernel | NTK; infinitely wide; infinite-width | A kernel that describes how very wide networks behave during gradient descent, making their training easy to analyse.
+Scaling laws | scaling law; compute-optimal | Regular curves that predict how loss falls as data, parameters and compute grow.
+Lottery ticket hypothesis | lottery ticket; winning tickets; winning ticket | The idea that a dense network contains a small subnetwork that could have trained just as well by itself.
+No free lunch theorem | no free lunch | Averaged over every possible problem, no learning algorithm beats any other.
+Curse of dimensionality | | As features are added, space becomes so empty that distances and samples lose their meaning.
+Maximum likelihood estimation | maximum likelihood | Choosing the parameters that make the observed data most probable.
+Mutual information | information-theoretic; information theoretic | How much knowing one variable reduces uncertainty about another.
+Loss landscape | loss surface; error surface; saddle points; local minima | The shape of the error as a function of the weights, including the valleys and saddles that training has to cross.
+Optimal transport | wasserstein distance; earth mover's distance; sinkhorn | Measuring the distance between distributions by the least effort needed to move one onto the other.
+
+## CLASSIC | Classical Machine Learning | Models that learned from data before deep networks, and still win on many tables.
+Linear regression | least squares; ridge regression; linear model | Fitting a weighted sum of inputs to predict a number.
+Logistic regression | multinomial logit; softmax regression | A linear model squashed into a probability, used for classification.
+Support vector machine | support vector; SVM; SVMs; support-vector | A classifier that draws the boundary with the widest possible margin between classes.
+Kernel methods | kernel method; kernel trick; reproducing kernel; kernel function; kernel learning | Working in a rich feature space through similarities alone, without computing the features.
+Decision trees | decision tree; CART; C4.5; regression trees | Predicting by asking a sequence of simple questions about the features.
+Random forest | random forests; extremely randomized trees | Averaging many decision trees, each grown on random rows and columns, to cut variance.
+Gradient boosting | XGBoost; LightGBM; CatBoost; boosted trees; gradient boosted | Building trees one after another, each correcting the errors left by the ones before.
+AdaBoost | boosting algorithm; boosting algorithms | Combining weak rules by reweighting the examples that earlier rules got wrong.
+Ensemble learning | ensemble methods; bagging; ensemble of classifiers; classifier ensembles; model averaging; stacked generalization | Combining several models so that their individual mistakes cancel out.
+K-nearest neighbors | nearest neighbor; nearest neighbour; nearest neighbors; nearest-neighbor; k-NN; kNN; KNN | Predicting from the most similar stored examples.
+Naive Bayes | naïve bayes | A probabilistic classifier that treats features as independent once the class is known.
+Feature selection | variable selection; LASSO; feature subset | Keeping the inputs that matter and dropping the rest.
+Association rule mining | association rules; frequent itemsets; frequent pattern | Finding items or events that turn up together more often than chance.
+Active learning | query strategy; pool-based | Letting the learner choose which examples are worth labelling.
+Online learning | regret bound; regret bounds; online convex optimization | Learning one example at a time and being judged on total regret.
+Multi-label classification | multi-label; multilabel | Assigning several labels at once to a single example.
+Learning to rank | ranking function; pairwise ranking | Learning to put items in the right order, not just to score them.
+
+## UNSUP | Clustering and Dimensionality | Finding structure in data that nobody has labelled.
+K-means | k-means clustering; k-means++; c-means | Splitting data into k groups by repeatedly moving centres to the average of their points.
+Hierarchical clustering | agglomerative clustering; dendrogram | Building a tree of nested groups by merging or splitting clusters.
+Density-based clustering | DBSCAN; OPTICS; HDBSCAN; density peaks | Treating clusters as crowded regions separated by sparse ones.
+Spectral clustering | normalized cuts; graph laplacian | Clustering with the eigenvectors of a similarity graph.
+Cluster analysis | clustering; deep clustering; cluster validity | Grouping similar items without being told what the groups are.
+Principal component analysis | principal component; PCA; principal components; eigenfaces | Rotating data onto the few directions that hold most of its variation.
+t-SNE and UMAP | t-SNE; UMAP; stochastic neighbor embedding | Drawing high-dimensional data in two dimensions while keeping neighbours close.
+Manifold learning | locally linear embedding; isomap; laplacian eigenmaps; nonlinear dimensionality reduction | Assuming data lies on a curved low-dimensional surface and unrolling it.
+Dimensionality reduction | | Describing data with fewer variables while losing as little as possible.
+Matrix factorization | nonnegative matrix factorization; non-negative matrix factorization; low-rank matrix; matrix completion; tensor decomposition | Explaining a large table as the product of smaller ones.
+Independent component analysis | blind source separation; ICA | Separating mixed signals into statistically independent sources.
+Anomaly detection | outlier detection; novelty detection; one-class classification; isolation forest | Spotting examples that do not fit the normal pattern.
+Self-organizing maps | self-organizing map; self-organising map; kohonen | A grid of units that learns to arrange similar inputs next to each other.
+Sparse coding | dictionary learning; sparse representation; sparse representations; compressed sensing | Describing each signal with only a few atoms from a learned dictionary.
+Topic models | topic model; latent dirichlet allocation; latent semantic; LDA topic | Discovering the themes that run through a collection of documents.
+
+## PROB | Probabilistic and Bayesian | Reasoning about uncertainty instead of giving a single answer.
+Bayesian networks | bayesian network; belief networks; belief network; directed graphical model | A graph of variables whose arrows encode conditional dependence.
+Markov random fields | markov random field; conditional random field; conditional random fields; CRF; CRFs; undirected graphical | Undirected graphs that score how well neighbouring variables agree.
+Hidden Markov models | hidden markov model; hidden markov; HMM; HMMs | Sequences explained by hidden states that you only see through noisy output.
+Gaussian processes | gaussian process | A distribution over functions that gives predictions with calibrated error bars.
+Gaussian mixture models | gaussian mixture; mixture models; mixture model; GMM | Modelling data as a blend of several bell curves.
+Expectation-maximization | EM algorithm; expectation maximization | Alternating between guessing hidden values and refitting the parameters.
+Variational inference | variational bayes; variational bayesian; evidence lower bound; mean-field | Turning an intractable posterior into an optimisation problem.
+Markov chain Monte Carlo | MCMC; gibbs sampling; hamiltonian monte carlo; metropolis-hastings; langevin dynamics | Drawing samples from a hard distribution by taking a cleverly designed random walk.
+Bayesian optimization | hyperparameter optimization; hyperparameter tuning; hyper-parameter optimization | Searching an expensive function by modelling it and testing where it looks promising.
+Bayesian neural networks | bayesian neural network; bayesian deep learning; weight uncertainty | Networks that keep a distribution over weights instead of single values.
+Uncertainty estimation | uncertainty quantification; epistemic uncertainty; aleatoric; predictive uncertainty; conformal prediction | Measuring how much a model does not know.
+Calibration | !confidence calibration; well-calibrated; calibrated probabilities; confidence calibration; temperature scaling | Making a stated confidence of 80 percent mean being right 80 percent of the time.
+Kalman and particle filters | kalman filter; particle filter; particle filters; sequential monte carlo | Tracking a hidden state over time by predicting and then correcting with each measurement.
+Fuzzy logic | fuzzy sets; fuzzy set; fuzzy systems; fuzzy control; neuro-fuzzy; fuzzy inference; fuzzy | Reasoning with degrees of truth instead of strict true or false.
+
+## TRAIN | Training and Optimization | How networks actually learn, and the tricks that make it stable.
+Backpropagation | back-propagation; backpropagating; backpropagated | Passing the error backwards through a network to find how each weight should change.
+Stochastic gradient descent | SGD; stochastic gradient; mini-batch gradient; minibatch | Updating weights from small random batches instead of the whole dataset.
+Adaptive optimizers | Adam; AdaGrad; RMSProp; AdamW; adaptive learning rates; adaptive subgradient; stochastic optimization | Optimisers such as Adam that give every weight its own step size.
+Momentum | !momentum; nesterov; momentum method; heavy ball | Carrying speed from past updates so that training rolls through noise and flat areas.
+Learning rate schedules | learning rate schedule; learning rate warmup; warm restarts; cyclical learning; learning rate decay; learning rates | Changing the step size over time, often warming up and then cooling down.
+Batch normalization | batch normalisation; BatchNorm; internal covariate shift | Rescaling activations with batch statistics so deeper networks train faster.
+Layer normalization | LayerNorm; group normalization; instance normalization; weight normalization; RMSNorm; normalization layers | Normalising within each example, which works for any batch size and for sequences.
+Dropout | | Randomly switching units off during training so that none becomes indispensable.
+Weight decay | weight regularization; L2 regularization | Pulling weights gently towards zero to keep the model simple.
+Weight initialization | initialization scheme; random initialization; xavier initialization; dynamical isometry | Choosing starting weights so signals neither explode nor fade.
+Activation functions | activation function; ReLU; rectified linear; GELU; Swish; leaky relu; ELUs | The nonlinearity that lets stacked layers do more than a single linear one.
+Vanishing gradients | vanishing gradient; exploding gradient; exploding gradients; gradient clipping | Gradients that shrink or blow up as they pass through many layers or time steps.
+Loss functions | loss function; cross-entropy; cross entropy; focal loss; triplet loss; margin loss; label smoothing | The number that training tries to make small.
+Data augmentation | mixup; CutMix; AutoAugment; RandAugment; data augmentations; synthetic minority | Creating varied training examples by changing the ones you have.
+Early stopping | | Halting training when validation error stops improving.
+Overfitting | over-fitting; overfit; regularization; regularisation | Memorising the training set instead of learning the pattern, and the methods that prevent it.
+Class imbalance | imbalanced data; class-imbalanced; long-tailed; imbalanced learning; imbalanced datasets; SMOTE | When some classes are so rare that a model can ignore them and still look accurate.
+Curriculum learning | self-paced learning; hard example mining | Ordering examples from easy to hard, as a teacher would.
+Second-order methods | natural gradient; quasi-newton; hessian; gauss-newton; conjugate gradient | Using curvature as well as slope to pick better steps.
+Evolutionary algorithms | genetic algorithm; genetic algorithms; evolutionary algorithm; particle swarm; differential evolution; genetic programming; evolution strategies; neuroevolution; ant colony; metaheuristic | Optimising by mutation, recombination and selection instead of gradients.
+
+## ARCH | Neural Network Building Blocks | The layers and layouts that networks are made of.
+Perceptron | perceptrons; multilayer perceptron; multi-layer perceptron; MLP | The original artificial neuron, and the stacked layers of it that began neural networks.
+Convolutional neural networks | convolutional neural network; convolutional network; convolutional networks; convolutional; CNN; CNNs; ConvNet; ConvNets | Networks that slide small shared filters over an image to find local patterns.
+Recurrent neural networks | recurrent neural network; recurrent network; recurrent networks; RNN; RNNs; bidirectional recurrent | Networks with a loop, so that each step can use what came before.
+Long short-term memory | LSTM; LSTMs; long short term memory | A recurrent cell with gates that decide what to remember and what to forget.
+Gated recurrent unit | GRU; GRUs; gated recurrent; gating mechanism | A lighter gated cell that merges the memory and output of an LSTM.
+Residual connections | residual learning; ResNet; residual network; residual networks; skip connections; shortcut connections; highway networks | Shortcuts that let a layer learn only the change to its input, making very deep networks trainable.
+DenseNet and Inception | DenseNet; densely connected convolutional; Inception; going deeper with convolutions; multi-branch | Layouts that reuse features across layers or run several filter sizes side by side.
+Depthwise separable convolution | depthwise separable; MobileNet; MobileNets; depthwise convolution; depthwise convolutions; Xception; ShuffleNet | Splitting a convolution into cheaper steps for phones and small devices.
+Dilated convolution | dilated convolutions; atrous convolution; atrous; deformable convolution; receptive field | Spreading a filter out to see more context without extra weights.
+Pooling | max pooling; max-pooling; average pooling; global average pooling; spatial pyramid pooling | Summarising a neighbourhood into one value to shrink the map and tolerate small shifts.
+Encoder-decoder | sequence to sequence; sequence-to-sequence; seq2seq; encoder–decoder; encoder decoder | Compressing an input into a representation and then unfolding it into an output.
+Embeddings | embedding space; learned embeddings; embedding layer; entity embeddings | Turning words, users or items into vectors whose distances carry meaning.
+Capsule networks | capsule network; capsules; dynamic routing between | Groups of neurons that represent a part and its pose, and vote on the whole.
+Mixture of experts | mixture-of-experts; MoE; experts layer | Many specialist subnetworks and a router that uses only a few for each input.
+Neural architecture search | NAS; EfficientNet; architecture search | Letting an algorithm design the network.
+State space models | state space model; Mamba; structured state space; state-space model; linear-time sequence | Sequence models that carry a compact running state and scale linearly with length.
+Hopfield and Boltzmann machines | hopfield; boltzmann machine; boltzmann machines; deep belief network; deep belief networks; associative memory | Early energy-based networks that store and recall patterns.
+Spiking neural networks | spiking neural network; spiking; neuromorphic | Networks that communicate with timed pulses, closer to biology and very low in power.
+Extreme learning machines | extreme learning machine; reservoir computing; echo state | Fixing random hidden weights and training only the output layer.
+Neural ordinary differential equations | neural ODE; neural ordinary differential; implicit layers; deep equilibrium | Treating depth as continuous time and solving it with an ODE solver.
+Physics-informed neural networks | physics-informed; neural operator; physics informed; fourier neural operator | Building known physical laws into the loss or the layers.
+
+## ATTN | Attention and Transformers | The mechanism behind nearly every recent breakthrough.
+Attention mechanism | attention mechanisms; attention-based; attentional; jointly learning to align | Letting a model weigh which parts of the input matter for each output.
+Self-attention | self attention; non-local neural; intra-attention; multi-head attention; scaled dot-product | Every position in a sequence looking at every other position.
+Transformer | Transformers; transformer architecture; transformer-based; attention is all you need; transformer model; transformer models | An architecture made of attention and feed-forward layers, with no recurrence.
+Vision transformer | vision transformers; ViT; swin transformer; Swin; image patches; transformers for image recognition | Cutting an image into patches and reading them like words.
+Positional encoding | positional encodings; positional embedding; position embedding; relative position; rotary position; RoPE; position embeddings | Telling an order-blind transformer where each token sits.
+Efficient attention | linear attention; sparse attention; FlashAttention; Linformer; Reformer; Performer; efficient transformers; linear complexity; Longformer | Cutting the quadratic cost of attention with sparsity, approximation or better memory use.
+Long-context models | long context; long-context; context window; long documents; Transformer-XL; long-range dependencies | Models that stay useful across very long inputs.
+Cross-attention | cross attention; co-attention; cross-modal attention | One sequence attending to another, such as text attending to an image.
+Channel and spatial attention | channel attention; spatial attention; squeeze-and-excitation; attention module | Reweighting feature maps by which channel or location is informative.
+Pointer and memory networks | pointer networks; memory networks; neural turing machine; external memory; memory-augmented; pointer-generator | Networks that read from an external memory or point back at their input.
+
+## NLP | Natural Language Processing | Teaching machines to work with human language.
+Word embeddings | word embedding; word2vec; GloVe; word representations; word vectors; distributed representations of words; fastText; vector space model | Placing words in a space where similar meanings sit close together.
+Tokenization | subword; byte pair encoding; BPE; SentencePiece; word segmentation; tokenizer | Splitting text into the units a model reads.
+Language modeling | language model; language modelling; n-gram; masked language; neural probabilistic language | Predicting the next or missing word from the ones around it.
+BERT and masked pretraining | BERT; RoBERTa; ELECTRA; ALBERT; deep bidirectional transformers; masked language model; DistilBERT; contextualized word | Learning language by filling in blanks, then fine-tuning for a task.
+Machine translation | neural machine translation; statistical machine translation; NMT; BLEU | Translating text from one language to another.
+Text classification | document classification; text categorization; sentence classification | Assigning topics or labels to text.
+Sentiment analysis | opinion mining; sentiment classification; sentiment | Detecting the opinion or emotion in text.
+Named entity recognition | named entity; NER; sequence labeling; sequence tagging; part-of-speech | Finding the people, places and things mentioned in text.
+Question answering | reading comprehension; SQuAD; visual question answering | Answering a question from a passage, a corpus or memory.
+Text summarization | summarization; abstractive; extractive | Shortening text while keeping what matters.
+Parsing | dependency parsing; syntactic parsing; treebank; constituency; semantic parsing | Recovering the grammatical structure of a sentence.
+Relation extraction | information extraction; event extraction; open information extraction | Pulling structured facts out of free text.
+Dialogue systems | dialogue system; dialog system; conversational agents; chatbot; chatbots; dialogue generation; conversational ai | Systems that hold a conversation.
+Natural language inference | textual entailment; MultiNLI; sentence embeddings; semantic textual similarity; Sentence-BERT | Deciding whether one sentence follows from another.
+Text generation | natural language generation; neural text; nucleus sampling; beam search; controllable generation | Producing fluent text, and choosing words well while doing it.
+Multilingual models | multilingual; cross-lingual; low-resource languages; XLM | One model that serves many languages and shares what it learns between them.
+Hate speech and misinformation | hate speech; fake news; misinformation; rumor detection; offensive language | Detecting harmful or false content.
+
+## LLM | Large Language Models | Very large text models, and the methods used to steer and extend them.
+Large language models | large language model; LLM; LLMs; GPT-4; GPT-3; LLaMA; Llama; ChatGPT; PaLM; foundation language models | Models trained on vast text that can follow instructions across many tasks.
+Foundation models | foundation model; pre-trained models; pretrained models; general-purpose model | One large pretrained model adapted to many downstream uses.
+In-context learning | few-shot learners; in-context examples; in-context | Learning a task from examples in the prompt, with no weight updates.
+Prompt engineering | prompting; prompt tuning; prompt learning; prompt design; prefix-tuning; soft prompts | Wording or learning the input so that a model does what you want.
+Chain-of-thought reasoning | chain of thought; chain-of-thought; step-by-step reasoning; tree of thoughts; self-consistency; reasoning models; mathematical reasoning | Having a model write out intermediate steps before it answers.
+Instruction tuning | instruction-tuned; instruction following; follow instructions; instruction-following; instruction finetuned; visual instruction | Fine-tuning on many written instructions so a model generalises to new ones.
+RLHF | reinforcement learning from human feedback; human feedback; reward model; direct preference optimization; DPO; preference optimization; human preferences | Training a model on which of its answers people prefer.
+Retrieval-augmented generation | retrieval-augmented; retrieval augmented; RAG; dense passage retrieval | Looking up documents first and answering from them.
+LoRA and adapters | LoRA; low-rank adaptation; adapter; adapters; parameter-efficient; QLoRA | Adapting a large model by training a tiny number of extra weights.
+LLM agents | language agents; LLM-based agents; language model agents; agentic; ReAct; multi-agent conversation | Language models that plan, act, observe and try again.
+Tool use | tool learning; function calling; use tools; Toolformer; API calls | Models that call calculators, search engines and other software.
+Hallucination | hallucinations; factuality; hallucinated; truthfulness; TruthfulQA | Fluent statements that are not true, and how to detect or reduce them.
+Code generation | code generation; program synthesis; code completion; trained on code; CodeBERT; source code; competitive programming | Writing and understanding programs.
+LLM evaluation | MMLU; LLM-as-a-judge; benchmarking large language; evaluation of large language; BIG-bench; massive multitask | Measuring what a language model can and cannot do.
+Test-time compute | test-time scaling; inference-time; test-time adaptation; test-time training; speculative decoding | Spending more computation at answer time, or spending it more efficiently.
+Emergent abilities | emergent; grokking | Skills that seem to appear suddenly as models scale or train longer.
+
+## VISION | Computer Vision | Making sense of images and video.
+Image classification | image recognition; ImageNet; object recognition; CIFAR-10; visual recognition | Naming what is in a picture.
+Object detection | YOLO; R-CNN; object detector; object detectors; region proposal; SSD; detection transformer; DETR | Finding every object in an image and drawing a box around it.
+Semantic segmentation | image segmentation; scene parsing; pixel-wise; fully convolutional networks; DeepLab; segment anything; panoptic | Labelling every pixel.
+Instance segmentation | Mask R-CNN; instance-level segmentation; object instances | Separating each individual object, pixel by pixel.
+U-Net | U-Net; UNet; V-Net; nnU-Net; U-net | A U-shaped encoder and decoder with skips, made for precise segmentation from few images.
+Face recognition | face verification; face detection; facial recognition; facial expression; face alignment; FaceNet; deepfake; facial landmark | Finding, matching and reading faces.
+Pose estimation | human pose; keypoint; keypoints; hand pose; skeleton-based | Locating the joints of a body.
+Object tracking | visual tracking; multi-object tracking; multiple object tracking; visual object tracking; tracker; correlation filter; correlation filters | Following a target from frame to frame.
+Action recognition | activity recognition; video classification; video understanding; two-stream; temporal action | Recognising what is happening in a video.
+Optical flow | motion estimation; FlowNet; scene flow | Estimating how every pixel moves between two frames.
+Depth estimation | stereo matching; monocular depth; disparity; depth prediction | Recovering distance from flat images.
+3D reconstruction | structure from motion; multi-view stereo; shape reconstruction; photogrammetry; 3D shape | Building a three-dimensional shape from pictures.
+Neural radiance fields | NeRF; radiance fields; neural radiance; gaussian splatting; novel view synthesis; view synthesis; implicit neural representation; implicit neural representations | Learning a scene as a function that can be rendered from any angle.
+Point clouds | point cloud; PointNet; LiDAR; 3D object detection; voxel | Learning directly from sets of 3D points.
+Super-resolution | super resolution; image upscaling; SRGAN | Adding believable detail to a low-resolution image.
+Image denoising | image restoration; denoiser; deblurring; dehazing; deraining; inpainting; image enhancement | Removing noise, blur or damage from a picture.
+Feature descriptors | SIFT; SURF; feature descriptor; local features; HOG; histograms of oriented gradients; interest points; image descriptor; local binary patterns; scale-invariant; image matching | Hand-designed ways of describing image patches so that they can be matched.
+Optical character recognition | handwritten; handwriting recognition; scene text; text recognition; character recognition; MNIST; document image | Reading printed and handwritten text.
+Image retrieval | content-based image retrieval; person re-identification; re-identification; hashing; instance retrieval | Finding the same or similar pictures in a large collection.
+Edge detection | edge detector; saliency detection; salient object; contour detection | Finding boundaries and the parts of a scene that stand out.
+
+## GEN | Generative Models | Models that create new images, sound, text and structures.
+Generative adversarial networks | generative adversarial; GAN; GANs; adversarial nets; discriminator | A generator and a critic trained against each other until the fakes convince.
+Variational autoencoders | variational autoencoder; VAE; VAEs; auto-encoding variational; VQ-VAE; discrete representation learning | Autoencoders with a smooth probabilistic code that you can sample from.
+Autoencoders | autoencoder; auto-encoder; auto-encoders; denoising autoencoders; stacked denoising | Learning to compress data and rebuild it.
+Diffusion models | diffusion model; denoising diffusion; diffusion probabilistic; score-based generative; latent diffusion; diffusion-based | Generating data by learning to undo gradually added noise.
+Normalizing flows | normalizing flow; flow-based; invertible; real NVP | Turning simple noise into data with reversible steps and exact likelihoods.
+Flow matching | rectified flow; consistency models; continuous normalizing flows; stochastic interpolants | Learning straight paths from noise to data, so that sampling takes fewer steps.
+Autoregressive models | autoregressive; PixelCNN; PixelRNN; WaveNet; pixel recurrent | Generating one piece at a time, each conditioned on the last.
+Energy-based models | energy-based; contrastive divergence; score matching | Scoring how plausible each configuration is, without normalising.
+Image synthesis | image generation; high-resolution image synthesis; photorealistic; StyleGAN; image synthesis; high-fidelity | Producing realistic new pictures.
+Text-to-image generation | text-to-image; text to image; DALL-E; text-conditional; text-guided | Drawing what a sentence describes.
+Image-to-image translation | image-to-image; CycleGAN; unpaired image; pix2pix; cycle-consistent; domain translation | Turning one kind of picture into another, such as sketches into photos.
+Style transfer | artistic style; neural style; stylization; texture synthesis | Repainting one image in the style of another.
+Controllable generation | ControlNet; classifier-free guidance; conditional control; image editing; subject-driven; personalization of text-to-image; DreamBooth; textual inversion | Steering what a generator makes with sketches, poses, subjects or guidance.
+Video generation | video synthesis; text-to-video; video diffusion; video prediction; world model; world models | Generating moving scenes that stay consistent over time.
+Molecule and protein generation | molecule generation; protein design; de novo design; molecular generation; de novo protein | Proposing new chemical and biological structures.
+
+## REPR | Representation and Transfer | Learning once and reusing the knowledge elsewhere.
+Representation learning | feature learning; learned representations; learning representations; disentangled; unsupervised feature | Learning features instead of designing them by hand.
+Transfer learning | fine-tuning; finetuning; pre-training; pretraining; transferable features; fine-tune | Starting from a model trained elsewhere instead of from zero.
+Self-supervised learning | self-supervised; self-supervision; pretext task; masked autoencoders; masked image modeling; bootstrap your own latent; DINO | Making labels out of the data itself.
+Contrastive learning | contrastive; SimCLR; MoCo; momentum contrast; InfoNCE | Pulling matching pairs together and pushing others apart.
+Semi-supervised learning | semi-supervised; pseudo-label; pseudo-labels; pseudo-labeling; self-training; co-training; consistency regularization; label propagation | Learning from a few labelled examples and many unlabelled ones.
+Weak supervision | weakly supervised; weakly-supervised; multiple instance learning; noisy labels; label noise; distant supervision | Learning from labels that are coarse, indirect or partly wrong.
+Few-shot learning | few-shot; one-shot; prototypical networks; matching networks; small sample | Learning a new class from a handful of examples.
+Zero-shot learning | zero-shot; open-vocabulary; unseen classes | Handling classes that were never seen in training.
+Meta-learning | meta learning; learning to learn; model-agnostic meta; MAML; metalearning | Learning how to learn, so that new tasks take only a few steps.
+Multi-task learning | multitask learning; multi-task; multitask; auxiliary tasks | Training one model on several tasks that help each other.
+Domain adaptation | domain adversarial; domain shift; domain-adversarial; unsupervised domain; distribution shift; covariate shift | Moving a model to data that looks different from its training set.
+Domain generalization | out-of-distribution; invariant risk; OOD | Holding up on kinds of data that were never seen in training.
+Continual learning | catastrophic forgetting; lifelong learning; incremental learning; class-incremental; concept drift | Learning new things without forgetting the old ones.
+Metric learning | siamese; similarity learning; distance metric; triplet network | Learning a distance under which similar things are close.
+
+## MULTI | Multimodal Learning | Connecting text, images, sound and other senses in one model.
+Vision-language models | vision-language; CLIP; contrastive language-image; visual-language; image-text; natural language supervision; vision and language | Learning images and text together in one shared space.
+Multimodal large language models | multimodal large language; MLLM; MLLMs; LLaVA; Flamingo; multimodal LLMs; large multimodal; GPT-4V | Chat models that can also see or hear.
+Image captioning | image caption; caption generation; image description; image descriptions; video captioning; captions | Describing a picture in a sentence.
+Visual grounding | referring expression; phrase grounding; visual genome; scene graph; scene graphs; grounding; visual reasoning | Linking words to the exact regions they refer to.
+Multimodal fusion | multimodal; multi-modal; sensor fusion; multimodality; image fusion; RGB-D; multi-view learning | Combining different kinds of signal into one decision.
+Cross-modal retrieval | cross-modal; text-image retrieval; cross-media; text-video | Searching one medium with another, such as photos by text.
+Audio-visual learning | audio-visual; audiovisual; lip reading; talking face; talking head | Learning from sight and sound together.
+Emotion recognition | affective computing; multimodal sentiment; emotion detection; emotional | Reading feelings from faces, voices, text or body signals.
+
+## RL | Reinforcement Learning | Learning by acting and being rewarded.
+Markov decision processes | markov decision; partially observable; POMDP; dynamic programming | The formal game of states, actions and rewards that reinforcement learning solves.
+Q-learning | temporal difference; temporal-difference; Q-function; value iteration; double q-learning | Learning the long-term value of each action in each state.
+Deep Q-networks | deep q-network; DQN; Atari; human-level control; deep q-learning; atari games | Q-learning with a deep network, the method that learned Atari from pixels.
+Policy gradients | policy gradient; REINFORCE; deterministic policy; policy search | Adjusting a policy directly towards actions that paid off.
+Actor-critic methods | actor-critic; soft actor-critic; advantage actor; DDPG | A policy that acts and a value function that judges it, trained together.
+Proximal policy optimization | PPO; trust region policy; TRPO; GRPO | Policy updates kept small enough to stay stable.
+Deep reinforcement learning | deep RL; reinforcement learning; reinforcement-learning | Reinforcement learning with neural networks as the policy or value.
+Model-based reinforcement learning | model-based reinforcement; model-based RL; learned dynamics; latent dynamics; Dreamer | Learning how the world responds, then planning inside that model.
+Multi-armed bandits | multi-armed bandit; bandit; bandits; thompson sampling; upper confidence bound | Choosing between options while learning which is best.
+Exploration | !exploration; exploration strategy; exploration and exploitation; count-based exploration; intrinsic motivation; curiosity-driven; exploration-exploitation; intrinsic reward; efficient exploration | Trying the unknown on purpose, to find better rewards later.
+Imitation learning | behavior cloning; behavioral cloning; learning from demonstration; inverse reinforcement; learning from demonstrations; apprenticeship learning; imitation | Learning by copying an expert.
+Offline reinforcement learning | offline reinforcement; offline RL; batch reinforcement; off-policy | Learning a policy from logged data, with no new trials.
+Multi-agent reinforcement learning | multi-agent reinforcement; multi-agent; multiagent; multi-agent systems | Many learners that cooperate or compete in the same world.
+Hierarchical reinforcement learning | hierarchical reinforcement; temporal abstraction; options framework; subgoals | Breaking a long task into skills and subgoals.
+Game playing | AlphaGo; Go without human; chess; game of Go; StarCraft; poker; computer games; board games; monte carlo tree search; video games | Machines that learn to play, and often to beat us.
+
+## GRAPH | Graphs and Recommendation | Learning from networks of things and the links between them.
+Graph neural networks | graph neural network; graph neural; GNN; GNNs; graph network; learning on graphs | Networks that learn by letting connected nodes exchange information.
+Graph convolutional networks | graph convolutional; graph convolution; graph convolutions; GCN; GCNs | Convolution generalised from grids to arbitrary graphs.
+Graph attention networks | graph attention; GAT; graph transformer; graph transformers | Graph networks that learn how much each neighbour matters.
+Message passing | message-passing; belief propagation; sum-product; neural message | Nodes updating themselves from what their neighbours send.
+Node embeddings | node embedding; network embedding; DeepWalk; node2vec; graph embedding; network representation; random walks; graph representation learning | Giving each node a vector that captures its place in the network.
+Knowledge graphs | knowledge graph; knowledge base; knowledge graph embedding; knowledge bases; Freebase; TransE; knowledge graph completion | Facts stored as entities and the relations between them.
+Link prediction | missing links; community detection; graph classification | Guessing which connections are missing or coming next.
+Recommender systems | recommender system; recommendation system; recommendation systems; recommender; recommendation | Predicting what a person will want next.
+Collaborative filtering | user-item; implicit feedback; neural collaborative | Recommending what similar people liked.
+Click-through rate prediction | click-through rate; CTR prediction; click-through; factorization machines; feature interactions | Estimating the chance that someone clicks.
+Social network analysis | social networks; social network; social media; influence maximization; information diffusion | Studying how people connect and how things spread between them.
+
+## SEQ | Speech, Audio and Time Series | Signals that unfold over time.
+Speech recognition | automatic speech recognition; ASR; acoustic modeling; acoustic model; speech-to-text; Whisper; acoustic models | Turning speech into text.
+Speech synthesis | text-to-speech; text to speech; TTS; Tacotron; vocoder; voice conversion | Turning text into a natural voice.
+Speaker recognition | speaker verification; speaker identification; x-vectors; i-vector; speaker diarization | Telling who is speaking.
+Speech enhancement | speech separation; noise suppression; source separation; speech denoising | Cleaning up noisy or overlapping voices.
+Connectionist temporal classification | CTC; RNN-T; unsegmented sequence | Training on sequences without knowing which input lines up with which output.
+Music and audio | music; audio classification; sound event; audio generation; environmental sound; music generation; audio tagging | Recognising and creating music and everyday sound.
+Time series forecasting | time series; time-series; forecasting; temporal convolutional; long sequence time-series | Predicting the next values of a signal from its past.
+Traffic and spatio-temporal prediction | traffic prediction; traffic forecasting; spatio-temporal; spatiotemporal; traffic flow; trajectory prediction; crowd flows | Forecasting things that vary over both space and time.
+Dynamic time warping | time series classification; time warping; sequence alignment | Comparing signals that run at different speeds.
+Brain and biosignals | EEG; electroencephalogram; brain-computer; ECG; electrocardiogram; brain computer interface; EMG; electroencephalography | Reading the electrical signals of the brain, heart and muscles.
+
+## TRUST | Safety, Trust and Interpretability | Understanding models, and making them fair, private and hard to break.
+Explainable AI | explainable artificial; XAI; explainable; explainability; interpretability; interpretable; black box | Making a model's decisions understandable to people.
+SHAP and LIME | SHAP; LIME; shapley; feature attribution; model-agnostic explanations; integrated gradients; feature importance | Splitting a prediction into the contribution of each input.
+Saliency and class activation maps | class activation; Grad-CAM; saliency map; saliency maps; visual explanations; visualizing and understanding; deconvnet | Highlighting the pixels that drove a decision.
+Mechanistic interpretability | mechanistic; circuits; probing; sparse autoencoders; superposition; neuron-level | Taking a network apart to find the algorithms inside.
+Adversarial examples | adversarial example; adversarial attack; adversarial attacks; adversarial perturbations; intriguing properties; adversarial perturbation; evasion attacks | Tiny changes to an input that fool a model completely.
+Adversarial robustness | adversarial training; adversarially robust; certified robustness; robustness; resistant to adversarial; defensive distillation; randomized smoothing | Training models that hold up under attack.
+Data poisoning and backdoors | backdoor; poisoning; poisoning attacks; trojan; backdoor attacks | Corrupting training data to plant a hidden behaviour.
+Fairness | algorithmic fairness; algorithmic bias; gender bias; equality of opportunity; fairness-aware; discrimination-free; social bias; demographic parity | Checking that a model does not treat groups of people unjustly.
+Federated learning | federated; decentralized data; FedAvg | Training across many devices without collecting their data.
+Differential privacy | differentially private; privacy-preserving; membership inference; homomorphic encryption; machine unlearning; privacy | Learning from data without exposing the people in it.
+AI alignment | alignment problem; value alignment; ai safety; constitutional ai; scalable oversight; harmless; superalignment | Making capable systems pursue what people actually intend.
+Jailbreaks and red teaming | jailbreak; jailbreaking; red teaming; red-teaming; prompt injection; jailbreaks | Finding the prompts that break a model's safety rules.
+AI ethics and governance | ai ethics; ethics; responsible ai; trustworthy ai; ethical; governance; trustworthy; accountability | The rules, values and accountability around how AI is used.
+Causal inference | causal; causality; counterfactual; counterfactuals; treatment effect; structural causal | Separating what causes an outcome from what merely goes along with it.
+Watermarking and detection | watermark; watermarking; AI-generated text; machine-generated; generated images; image forensics; manipulated facial | Telling machine-made content from the real thing.
+
+## EFF | Efficiency and Systems | Making models smaller, faster and possible to run.
+Knowledge distillation | distillation; teacher-student; student network; distilling; distilled | Teaching a small model to imitate a large one.
+Quantization | quantized; binary neural networks; binarized; low-precision; 8-bit; quantization-aware; low-bit; integer-arithmetic | Storing weights with fewer bits.
+Pruning | network pruning; prune; filter pruning; sparsity; sparse neural; structured pruning | Removing the weights a network does not need.
+Model compression | deep compression; lightweight; compact model; compress; tensorized; efficient neural | Shrinking models so that they fit where they are needed.
+Hardware acceleration | accelerator; accelerators; FPGA; ASIC; tensor processing unit; hardware architecture; energy-efficient; in-memory computing; memristor | Chips and circuits designed for neural networks.
+Distributed training | data parallelism; model parallelism; parallelism; large-scale distributed; parameter server; large minibatch; ZeRO; distributed deep | Spreading training over many machines.
+Edge AI | edge computing; edge devices; mobile devices; on-device; embedded systems; TinyML; microcontrollers; edge intelligence; internet of things | Running models on phones, sensors and small boards.
+Deep learning frameworks | TensorFlow; PyTorch; Caffe; Theano; Keras; scikit-learn; open source library; open-source toolkit; Weka; software library; toolkit | The software that models are built with.
+AutoML | automated machine learning; Auto-WEKA; auto-sklearn; automatic machine learning; algorithm selection | Automating the choice of model, features and settings.
+LLM serving | LLM inference; inference serving; memory management for large; KV cache; paged attention; efficient inference | Answering many requests quickly on expensive hardware.
+MLOps | technical debt; machine learning systems; model deployment; ml pipelines; reproducibility; data management | Keeping models healthy after launch.
+Datasets and benchmarks | large-scale dataset; benchmark dataset; new dataset; image database; a benchmark; new benchmark; crowdsourcing; common objects in context | The shared tests that let the field compare results.
+Green AI | carbon footprint; energy consumption; carbon emissions; energy and policy; environmental impact | Measuring and reducing the energy cost of models.
+
+## SCI | AI for Science and Medicine | Learning applied to health, biology, chemistry, earth and beyond.
+Medical imaging | medical image; medical images; radiology; MRI; computed tomography; CT images; chest x-ray; X-ray; biomedical image; ultrasound; tumor segmentation | Reading scans for signs of disease.
+Disease diagnosis | diagnosis; cancer; tumor; diabetic retinopathy; alzheimer's; COVID-19; skin lesion; clinical; disease detection | Detecting illness from images, signals or records.
+Digital pathology | histopathology; histopathological; whole slide; whole-slide; pathology; histology; microscopy | Analysing tissue under a microscope, one enormous slide at a time.
+Electronic health records | health records; clinical notes; healthcare; EHR; biomedical text; BioBERT; health care | Learning from patient histories and clinical text.
+Drug discovery | drug design; drug-target; molecular property; virtual screening; cheminformatics; molecular; QSAR | Finding and ranking promising molecules.
+Protein structure prediction | protein structure; AlphaFold; protein folding; protein language; protein sequences; protein | Predicting the shape of a protein from its sequence.
+Genomics | gene expression; genomic; DNA; single-cell; genome; gene selection; microarray; RNA | Finding meaning in genes and how they are used.
+Materials and chemistry | materials science; chemical reactions; interatomic; retrosynthesis; crystal; quantum chemistry; density functional; chemistry | Predicting how atoms, reactions and materials behave.
+Weather and climate | weather forecasting; precipitation; climate; rainfall; weather; nowcasting; flood; drought | Forecasting the atmosphere and its extremes.
+Remote sensing | hyperspectral; satellite; aerial images; land cover; remotely sensed; satellite imagery; SAR images; earth observation; change detection | Reading the Earth from above.
+Agriculture | plant disease; crop; crops; fruit; plant diseases; precision agriculture; agricultural; leaf | Helping plants, farms and harvests with learning.
+Fault diagnosis and maintenance | fault diagnosis; predictive maintenance; defect detection; remaining useful life; fault detection; surface defect; structural health; crack detection | Catching machine problems before they become failures.
+AI in finance | stock; financial; credit scoring; fraud detection; bankruptcy; portfolio; stock market; credit risk | Forecasting markets, credit and fraud.
+AI in education | educational; student performance; intelligent tutoring; higher education; students; e-learning; tutoring | Tutoring, assessing and supporting learners.
+Cybersecurity | intrusion detection; malware; network intrusion; phishing; spam; cyber; network traffic | Using learning to spot attacks and malicious code.
+
+## ROBOT | Robotics and Autonomy | Learning that has to act in the physical world.
+Autonomous driving | self-driving; autonomous vehicles; autonomous vehicle; driving; KITTI; nuScenes; lane detection; pedestrian detection | Perceiving the road, predicting others and driving safely.
+Robot manipulation | robotic manipulation; grasping; grasp; robotic grasping; manipulation tasks; dexterous; visuomotor | Teaching robots to pick up and use objects.
+SLAM and localization | SLAM; simultaneous localization; visual odometry; localization and mapping; visual localization; place recognition | Building a map while working out where you are on it.
+Navigation and path planning | navigation; path planning; motion planning; obstacle avoidance; mobile robot; mobile robots; route planning | Getting from here to there without hitting anything.
+Embodied AI | embodied; vision-language-action; embodied agents; robot learning; humanoid; robotics; robotic; robots | Agents that learn through a body in an environment.
+Sim-to-real transfer | sim-to-real; domain randomization; simulated environments; simulation-to-real; simulation to real | Training in simulation and surviving contact with reality.
+Drones | UAV; unmanned aerial; UAVs; drone; quadrotor; aerial vehicles | Learning for flying machines.
+Neural control | neural network control; adaptive control; optimal control; predictive control; nonlinear systems; control of nonlinear; neurocontrol; PID | Controlling physical systems with learned models.
+Human-computer interaction | human-robot; human-computer; gesture recognition; gesture; sign language; human-ai; gaze; hand gesture | How people and intelligent machines understand each other.
+
+## SYMB | Symbolic AI and Reasoning | Logic, search and knowledge: the older half of AI, now returning.
+Expert systems | expert system; rule-based system; decision support; rule-based; knowledge-based system; knowledge-based systems; case-based reasoning | Capturing a specialist's knowledge as rules.
+Search algorithms | heuristic search; tree search; alpha-beta; branch and bound; local search; combinatorial optimization; tabu search; simulated annealing | Exploring possible solutions intelligently instead of trying them all.
+Logic programming | prolog; first-order logic; answer set; description logic; inductive logic; description logics; nonmonotonic; default reasoning | Programs written as facts and rules that a machine can prove things from.
+Automated reasoning | theorem proving; theorem prover; satisfiability; SAT solver; resolution principle; constraint satisfaction; formal verification; SAT solving; model checking | Proving statements and satisfying constraints by machine.
+Automated planning | planning problems; STRIPS; AI planning; classical planning; planner; planning domain | Finding a sequence of actions that reaches a goal.
+Ontologies | ontology; semantic web; ontology matching; WordNet; linked data; knowledge representation; semantic networks | Shared vocabularies that define concepts and how they relate.
+Neuro-symbolic AI | neurosymbolic; neuro-symbolic; neural-symbolic; neural theorem; differentiable programming; symbolic regression | Combining neural perception with symbolic reasoning.
+Commonsense reasoning | common sense; commonsense; common-sense; qualitative reasoning | Knowing the obvious things that nobody writes down.
+Intelligent agents | intelligent agent; autonomous agents; BDI; rational agents; agent architecture; software agents; agent-based; belief revision | Systems that perceive, decide and act on their own behalf.
+Artificial general intelligence | AGI; general intelligence; turing test; machine intelligence; superintelligence; cognitive architecture; human-level intelligence | Machines as broadly capable as people, and how we would know.
+Rough sets | rough set; granular computing; formal concept analysis; evidence theory; dempster-shafer | Reasoning with incomplete or indistinguishable information.
+
+%% The model memorises its training data | It scores well in training and badly on anything new. | Overfitting; Dropout; Weight decay; Early stopping; Data augmentation; Ensemble learning; Bias-variance tradeoff
+%% There are too few labels | Labelling is slow or expensive, so learn from less of it. | Semi-supervised learning; Self-supervised learning; Few-shot learning; Active learning; Weak supervision; Transfer learning; Data augmentation
+%% Deep networks will not train | Gradients vanish, explode or stall as layers pile up. | Vanishing gradients; Residual connections; Batch normalization; Layer normalization; Weight initialization; Activation functions; Learning rate schedules
+%% One class drowns out the others | The rare cases are usually the ones you care about. | Class imbalance; Loss functions; Anomaly detection; Data augmentation; Few-shot learning
+%% The model is too big or too slow | It has to fit a phone, a budget or a deadline. | Quantization; Pruning; Knowledge distillation; Depthwise separable convolution; Model compression; Mixture of experts; LLM serving; Edge AI
+%% The language model makes things up | Fluent answers that are not true. | Hallucination; Retrieval-augmented generation; Tool use; Uncertainty estimation; RLHF; LLM evaluation
+%% Fine-tuning a large model costs too much | Adapt it without retraining all of it. | LoRA and adapters; Prompt engineering; In-context learning; Quantization; Transfer learning; Knowledge distillation
+%% The input is longer than the model can hold | Books, codebases, hours of audio. | Long-context models; Efficient attention; State space models; Retrieval-augmented generation; Positional encoding; Text summarization
+%% Real data differs from training data | New hospital, new camera, new season. | Domain adaptation; Domain generalization; Continual learning; Sim-to-real transfer; Uncertainty estimation; Meta-learning
+%% Nobody can explain the decision | You need to see why it said that. | Explainable AI; SHAP and LIME; Saliency and class activation maps; Mechanistic interpretability; Decision trees; Causal inference
+%% The model is overconfident | It is wrong, and certain about it. | Calibration; Uncertainty estimation; Bayesian neural networks; Gaussian processes; Ensemble learning
+%% Learning new tasks erases old ones | Each update overwrites what came before. | Continual learning; Multi-task learning; LoRA and adapters; Knowledge distillation; Meta-learning
+%% Small changes to the input fool it | A sticker or a few pixels flips the answer. | Adversarial examples; Adversarial robustness; Data poisoning and backdoors; Jailbreaks and red teaming; Data augmentation
+%% The data is private | It cannot leave the phone, the clinic or the bank. | Federated learning; Differential privacy; Edge AI; Watermarking and detection
+%% There are too many features | Most columns are noise and distances stop working. | Feature selection; Principal component analysis; Dimensionality reduction; Curse of dimensionality; Autoencoders; Manifold learning
+%% Rewards are rare or trial and error is dangerous | The agent cannot learn by trying everything. | Imitation learning; Offline reinforcement learning; Exploration; Model-based reinforcement learning; Hierarchical reinforcement learning; Sim-to-real transfer
+%% The model treats groups unfairly | Error rates and outcomes differ by who you are. | Fairness; AI ethics and governance; Explainable AI; Causal inference; Datasets and benchmarks
+%% Generated samples are blurry or repetitive | The generator plays safe or collapses. | Diffusion models; Generative adversarial networks; Flow matching; Variational autoencoders; Controllable generation; Optimal transport

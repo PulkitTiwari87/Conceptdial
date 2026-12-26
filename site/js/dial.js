@@ -1,9 +1,10 @@
-// The map: a radial dial of groups > strips > papers, seen through a camera that pans, zooms and turns.
-// World space is centred on the dial. Screen = centre + k * (rotate(world, r) - (x, y)).
+// The map: a three-quarter dial, read clockwise like a speedometer, of groups > bars > papers, seen through a camera that pans, zooms and turns.
+// World space is centred on the pivot; the dial runs from START over the top to END, with the open quarter at the bottom. Screen = centre + k * (rotate(world, r) - (x, y)).
 
 const TAU = Math.PI * 2;
+const START = -1.25 * Math.PI, SPAN = 1.5 * Math.PI, END = START + SPAN;
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
-const R = { hub: 172, fan: 240, arc: 392, ring: 401, label: 424 };
+const R = { hub: 172, fan: 240, arc: 392, ring: 398, label: 424 };
 let INK, ACCENT, BG, BADGE, SHINE;
 /** Brushed-metal ring: the light catches it at two sides. */
 function sheen(c, x, y, rgb, on) {
@@ -33,7 +34,7 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 /** groups: [{ key, label, code, strips: [{ key, label, papers: [index] }] }], links: [[a, b, n]] */
 export function buildDial(groups, links = [], extra = {}) {
-  const C = TAU * R.fan, n = groups.length;
+  const C = SPAN * R.fan, n = groups.length;
   const gap = Math.min(16, (C * 0.2) / n), minW = Math.min(30, (C * 0.62) / n);
   let size, shape;
   const width = (g, s) => Math.max(minW, g.strips.reduce((w, st) => w + (shape.get(st) + 1) * s, 0));
@@ -69,7 +70,7 @@ export function buildDial(groups, links = [], extra = {}) {
     g.r = clamp((w / R.fan) * R.hub * 0.42, 4.5, 11);
     at += w + gap + spare;
   }
-  const turn = -Math.PI / 2 - groups[0].a;
+  const turn = START + (gap + spare) / 2 / R.fan;
   for (const g of groups) { g.a += turn; for (const st of g.strips) st.a += turn; }
   return { groups, links: links.map(([a, b, c]) => ({ a: groups[a], b: groups[b], n: c })).sort((p, q) => q.n - p.n), size, ...extra };
 }
@@ -124,7 +125,7 @@ export class Stage {
     const g = this.warped;
     if (!g || !e) return a;
     const wide = this.small ? (this.W * 0.86) : this.H * 0.8, k = this.focusZoom(g);
-    const f = 1 + (clamp(wide / k / (2 * g.half * R.arc), 1, 2.8) - 1) * e, h = g.half, H = Math.min(h * f, 2.2);
+    const f = 1 + (clamp(wide / k / (2 * g.half * R.arc), 1, 4) - 1) * e, h = g.half, H = Math.min(h * f, 2.2);
     const d = Math.atan2(Math.sin(a - g.a), Math.cos(a - g.a)), m = Math.abs(d), rest = (Math.PI - H) / (Math.PI - h);
     const out = back ? (m <= H ? (m * h) / H : h + (m - H) / rest) : m <= h ? (m * H) / h : H + (m - h) * rest;
     return g.a + Math.sign(d) * out;
@@ -133,6 +134,8 @@ export class Stage {
     const span = 2 * R.arc * Math.sin(Math.min(g.half + 0.05, 1.4));
     return this.small ? clamp(Math.min((this.W * 0.8) / span, (this.H * 0.72) / (R.arc - R.hub + 24)), 0.4, 4) : clamp(Math.min((this.W - 420) / (R.arc - R.hub + 30), (this.H * 0.82) / span), 0.5, 4.2);
   }
+
+  wide() { return !this.small && (this.W >= 1000 || this.W > this.H * 1.2); }
 
   goal() {
     const { group, strip } = this.view, { W, H, small } = this;
@@ -145,10 +148,15 @@ export class Stage {
       if (small) {
         return { r: -Math.PI / 2 - group.a, k, x: 0, y: -(R.arc + R.hub - 16) / 2 - 8 / k };
       }
-      return { r: Math.PI - group.a, k, x: -R.arc + (W / 2 - 300) / k, y: 0 };
+      return { r: -group.a, k, x: R.arc - (W / 2 - 300) / k, y: 0 };
     }
-    const k = small ? (W - 20) / (2 * R.ring) : Math.min(W - 420, H - 186) / (2 * R.arc);
-    return { r: 0, k: Math.max(0.2, k), x: 0, y: small ? 0 : -14 / k };
+    // On a wide screen the open quarter turns to the bottom left, where the intro text sits. Elsewhere it stays at the bottom.
+    const inside = document.body.classList.contains('open'), wide = !inside && this.wide();
+    const low = inside ? 40 : wide ? 34 : small ? 190 : 215, top = small && inside ? 30 : H < 500 ? 84 : 100, tall = R.label * (wide ? 2 : 1 + Math.SQRT1_2);
+    const k = Math.max(0.2, Math.min((small ? W - 20 : !wide && W < 1000 ? W - 60 : W - 460) / (2 * R.arc), (H - low - top) / tall));
+    // Where there is room, sit a little left to clear the numbers in the right corner.
+    const left = wide ? clamp(W / 2 - R.label * k - 190, 0, 90) : 0;
+    return { r: wide ? Math.PI / 4 : 0, k, x: left / k, y: (H / 2 - top - (H - low - top - tall * k) / 2) / k - R.label };
   }
 
   show(view) {
@@ -159,7 +167,7 @@ export class Stage {
       this.closing = !swap && old.strip ? { strip: old.strip, t: this.openT || 1 } : null;
       this.openT = 0;
     }
-    if (swap) { this.pulses = []; this.clearLabels(); this.warped = null; this.warpT = 0; }
+    if (swap) { this.pulses = []; this.pointed = null; this.clearLabels(); this.warped = null; this.warpT = 0; }
     if (this.view.group && this.view.group !== this.warped) { this.warped = this.view.group; this.warpT = 0; }
     const moved = swap || old.group !== view.group || old.strip !== view.strip;
     if (moved) {
@@ -339,8 +347,11 @@ export class Stage {
     c.lineWidth = px;
     c.setLineDash([px, 7 * px]);
     c.strokeStyle = `rgba(${INK},${strip ? 0.1 : 0.22})`;
-    for (const r of [R.hub, R.fan]) { c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke(); }
+    for (const r of [R.hub, R.fan]) { c.beginPath(); c.arc(0, 0, r, at(START), at(END)); c.stroke(); }
     c.setLineDash([]);
+    // End stops
+    c.lineWidth = 4 * px; c.strokeStyle = sheen(c, 0, 0, INK, group ? 0.3 : 0.9);
+    for (const a of [START, END]) { c.beginPath(); c.moveTo(...polar(at(a), R.arc - 9)); c.lineTo(...polar(at(a), R.arc + 5)); c.stroke(); }
 
     // Links between groups
     const top = dial.links[0]?.n || 1;
@@ -367,12 +378,15 @@ export class Stage {
         const t = st === strip ? ease(this.openT) : st === this.closing?.strip ? ease(this.closing.t) : 0;
         this.drawStrip(c, st, t, st === strip ? 1 : g === group && this.hover?.strip && this.hover.strip !== st && !strip ? 0.5 : on);
       }
-      // Bracket
+      // Scale: one segment per group
       const ga = at(g.a), from = at(g.a - g.half), to = at(g.a + g.half);
-      c.lineWidth = px * (active ? 1.7 : 1);
-      c.strokeStyle = active && !strip ? `rgb(${ACCENT})` : `rgba(${INK},${0.5 * on})`;
-      const [u, v] = [polar(from, R.arc - 5), polar(to, R.arc - 5)];
-      c.beginPath(); if (!strip || !active) { c.moveTo(...u); c.arc(0, 0, R.arc, from, to); c.lineTo(...v); c.stroke(); }
+      if (!strip || !active) {
+        c.lineCap = 'butt';
+        c.lineWidth = px * (active ? 5 : 3);
+        c.strokeStyle = active ? `rgb(${ACCENT})` : `rgba(${INK},${0.34 * on})`;
+        c.beginPath(); c.arc(0, 0, R.arc, from, to); c.stroke();
+        c.lineCap = 'round';
+      }
       // Hub
       const [hx, hy] = polar(ga, R.hub);
       c.fillStyle = BG;
@@ -397,23 +411,16 @@ export class Stage {
       c.beginPath(); c.moveTo(...e); c.lineTo(...o); c.stroke();
       c.beginPath(); c.arc(...o, 5 * px, 0, TAU); c.stroke();
     } else if (!group) this.drawInner(c, px);
-    if (!group && dial.ring && !this.small) this.drawRing(c, px);
   }
 
   drawStrip(c, st, t, on) {
     const { cam } = this, sa = this.at(st.a), s = this.view.dial.size, mid = this.toScreen(polar(sa, R.fan + st.len / 2)), reach = (Math.max(st.len, st.w) * cam.k) / 2 + 20;
     if (!t && (mid[0] < -reach || mid[1] < -reach || mid[0] > this.W + reach || mid[1] > this.H + reach)) return;
-    if (!t && s * cam.k < 2.9) { // far away: one line per few rows
-      const step = Math.max(1, Math.ceil(2.5 / (s * cam.k))), rows = Math.ceil(st.papers.length / st.cols), cs = Math.cos(sa), sn = Math.sin(sa);
-      c.beginPath();
-      for (let row = 0; row < rows; row += step) {
-        const r = R.fan + 7 + (row + 0.5) * s, full = (row + 1) * st.cols <= st.papers.length ? st.cols : st.papers.length - row * st.cols;
-        const x0 = (-st.cols / 2) * s, x1 = x0 + Math.max(full * s, 1.6 / cam.k);
-        c.moveTo(cs * r - sn * x0, sn * r + cs * x0); c.lineTo(cs * r - sn * x1, sn * r + cs * x1);
-      }
-      c.lineCap = 'butt';
-      c.lineWidth = 1.15 / cam.k;
-      c.strokeStyle = `rgba(${INK},${0.72 * on})`;
+    if (!t && s * cam.k < 5) { // far away: one solid bar
+      const r = R.fan + 7, w = Math.max(st.w * 0.7, 1.6 / cam.k);
+      c.beginPath(); c.moveTo(...polar(sa, r + w / 2)); c.lineTo(...polar(sa, r + Math.max(st.len - w / 2, w / 2 + 0.1)));
+      c.lineWidth = w;
+      c.strokeStyle = `rgba(${INK},${0.62 * on})`;
       c.stroke();
       return;
     }
@@ -425,7 +432,7 @@ export class Stage {
       c.lineWidth = 0.5 / cam.k; c.strokeStyle = `rgba(${INK},${clamp(9 / Math.sqrt(st.papers.length + 40), 0.12, 0.5) * (t - 0.4)})`; c.stroke();
     }
     const cs = Math.cos(sa), sn = Math.sin(sa), chosen = this.view.paper, over = this.hover?.paper;
-    const passes = [[0.4, 0.7, []], [0.66, 0.85, []], [1, 1, []], [1, 1.1, []]];
+    const passes = [[0.42, 0.62, []], [0.66, 0.9, []], [1, 1.25, []], [1, 1.45, []]], round = big * cam.k > 4;
     st.papers.forEach((id, j) => { const p = this.papers[id]; passes[p.landmark ? 3 : p.cites >= 5000 ? 2 : p.cites >= 1000 ? 1 : 0][2].push(j); });
     passes.forEach(([alpha, size, list], i) => {
       c.fillStyle = `rgba(${i === 3 ? ACCENT : INK},${alpha * on})`;
@@ -434,6 +441,7 @@ export class Stage {
       for (const j of list) {
         const [x, y] = this.cell(st, j, t);
         if (t && i === 3) { c.fill(); c.beginPath(); c.fillStyle = plate(c, x, y, h, on); }
+        if (round) { c.moveTo(x + h, y); c.arc(x, y, h, 0, TAU); continue; }
         c.moveTo(x + ax - ay, y + ay + ax); c.lineTo(x - ax - ay, y - ay + ax); c.lineTo(x - ax + ay, y - ay - ax); c.lineTo(x + ax + ay, y + ay - ax); c.closePath();
       }
       c.fill();
@@ -463,26 +471,11 @@ export class Stage {
       }
     }
   }
-  drawRing(c, px) {
-    const { ring } = this.view.dial, quiet = this.hover?.group ? 0.25 : 0.42;
-    c.font = `500 ${8.2 * px}px ${MONO}`; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillStyle = `rgba(${INK},${quiet})`;
-    ring.forEach((text, i) => {
-      const a = -Math.PI / 2 + ((i + 0.5) / ring.length) * TAU, [x, y] = polar(a, R.ring + 3), under = Math.sin(a) > 0;
-      c.save(); c.translate(x, y); c.rotate(a + (under ? -Math.PI / 2 : Math.PI / 2)); c.fillText(text, 0, 0); c.restore();
-    });
-  }
-
   drawFx(dt) {
     const c = this.f, { dpr, cam, view } = this;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, this.W, this.H);
-    if (this.pointer && !this.small) {
-      const [x, y] = this.pointer, w = this.toWorld(x, y).map((v) => Math.round(v));
-      c.strokeStyle = `rgba(${INK},.12)`; c.lineWidth = 1;
-      c.beginPath(); c.moveTo(0, y + 0.5); c.lineTo(this.W, y + 0.5); c.moveTo(x + 0.5, 0); c.lineTo(x + 0.5, this.H); c.stroke();
-      if (!this.hover) { c.fillStyle = `rgba(${INK},.38)`; c.font = `10px ${MONO}`; c.fillText(`x ${w[0]} y ${w[1]}`, x + 14, y + 18); }
-    }
+    if (!view.group) this.drawNeedle(c, dt);
     if (this.motion.matches) return;
     const focus = view.group || this.hover?.group;
     const lines = focus ? this.linked(focus) : view.dial.links.slice(0, 46);
@@ -501,6 +494,18 @@ export class Stage {
       return p.t < 1;
     });
     c.globalAlpha = 1;
+  }
+
+  /** The needle turns to the group under the pointer and stays there. */
+  drawNeedle(c, dt) {
+    const { dial } = this.view, to = this.warp((this.hover?.group || this.pointed || dial.groups[dial.groups.length >> 1]).a);
+    if (this.hover?.group) this.pointed = this.hover.group;
+    this.needle = this.needle === undefined || this.motion.matches ? to : this.needle + (to - this.needle) * Math.min(1, dt / 110);
+    const o = this.toScreen([0, 0]), tip = this.toScreen(polar(this.needle, dial.inner ? 36 : R.hub - 18)), a = this.needle + this.cam.r, r = clamp(this.cam.k * 5, 3, 9), side = polar(a + Math.PI / 2, r * 0.42);
+    c.fillStyle = `rgb(${ACCENT})`;
+    c.beginPath(); c.moveTo(o[0] + side[0], o[1] + side[1]); c.lineTo(...tip); c.lineTo(o[0] - side[0], o[1] - side[1]); c.fill();
+    c.fillStyle = BG; c.lineWidth = 2; c.strokeStyle = sheen(c, ...o, INK, 1);
+    c.beginPath(); c.arc(...o, r, 0, TAU); c.fill(); c.stroke();
   }
 
   // ---------- labels: real buttons, so they can be focused and read ----------
@@ -540,24 +545,30 @@ export class Stage {
       });
     } else if (group && !strip && !small && settled) {
       const list = group.strips.map((st) => ({ st, p: this.toScreen(polar(this.at(st.a), R.fan + 10 + st.len)), y: this.toScreen(polar(this.at(st.a), R.fan))[1] })).sort((a, b) => a.y - b.y);
-      list.forEach(({ st, p }, i) => items.push({ order: i, id: `s${st.key}`, title: st.label, sub: `${st.papers.length.toLocaleString('en')} papers`, x: this.cx + cam.k * (-R.arc - cam.x) - 14, y: p[1], align: 1, from: p, hover: { group, strip: st }, click: () => this.onOpen(group, st) }));
-      this.spread(items, 29, 74, H - 24);
+      list.forEach(({ st, p }, i) => items.push({ order: i, id: `s${st.key}`, title: st.label, sub: `${st.papers.length.toLocaleString('en')} papers`, x: this.cx + cam.k * (R.arc - cam.x) + 14, y: p[1], align: 0, from: p, hover: { group, strip: st }, click: () => this.onOpen(group, st) }));
+      this.spread(items, 33, 90, H - 24);
     } else if (!group) {
       const sides = [[], []], mid = this.toScreen([0, 0]);
       for (const g of dial.groups) {
         const p = this.toScreen(polar(this.at(g.a), R.label)), from = this.toScreen(polar(this.at(g.a), R.arc + 3)), right = p[0] >= mid[0] ? 1 : 0, over = this.hover?.group;
         const l = over && over !== g ? dial.links.find((q) => (q.a === g && q.b === over) || (q.b === g && q.a === over)) : null;
         const shared = l && this.lit.has(g);
-        sides[right].push({ id: `g${g.key}`, title: g.label, sub: shared ? `${l.n.toLocaleString('en')} shared papers` : g.sub, x: p[0], y: p[1], align: Math.abs(p[0] - mid[0]) < 0.1 * R.label * cam.k ? 0.5 : right ? 0 : 1, from, dim: over && over !== g && !this.lit.has(g), hot: over === g, shared, hover: { group: g }, click: () => this.onOpen(g) });
+        sides[right].push({ id: `g${g.key}`, title: g.label, sub: shared ? `${l.n.toLocaleString('en')} shared papers` : g.sub, x: p[0], y: p[1], align: right ? 0 : 1, from, dim: over && over !== g && !this.lit.has(g), hot: over === g, shared, hover: { group: g }, click: () => this.onOpen(g) });
       }
-      const rl = R.label * cam.k;
+      const rl = R.label * cam.k, low = H - 22, narrow = W < 1000 && !this.wide(), tight = !narrow && sides.some((side) => side.length * 33 > low - 84);
       for (const side of sides) {
-        this.spread(side, small ? 34 : 29, small ? 100 : 78, H - (small ? 40 : 22));
-        for (const it of side) { const dy = it.y - mid[1], out = Math.sqrt(Math.max(0, rl * rl - dy * dy)); if (it.align === 0) it.x = Math.max(it.x, mid[0] + out); if (it.align === 1) it.x = Math.min(it.x, mid[0] - out); }
+        // On a narrow screen the names stack above the dial, and only those that fit across are shown.
+        if (narrow) side.splice(0, side.length, ...side.filter((it) => (it.align ? it.x : W - it.x) > it.title.length * 7.4 + 8).sort((a, b) => a.y - b.y).slice(0, Math.max(2, Math.floor((mid[1] - rl - 90) / 34))));
+        for (const it of side) it.row = tight;
+        this.spread(side, narrow ? 34 : tight ? 22 : 33, narrow ? 100 : 84, narrow ? mid[1] - rl : low);
+        for (const it of side) { const dy = it.y - mid[1], out = Math.sqrt(Math.max(0, rl * rl - dy * dy)); if (it.align === 0) it.x = Math.max(it.x, mid[0] + out, mid[0] + 9); else it.x = Math.min(it.x, mid[0] - out, mid[0] - 9); }
         items.push(...side);
       }
     }
 
+    // The count sits in the open quarter.
+    const pivot = this.toScreen([0, 0]), open = polar(Math.PI / 2 + cam.r, clamp(cam.k * 100, 52, 84));
+    document.getElementById('center').style.transform = `translate(${Math.round(pivot[0] + open[0])}px,${Math.round(pivot[1] + open[1])}px)`;
     const c = this.b;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     c.setLineDash([2, 3]);
@@ -568,21 +579,23 @@ export class Stage {
     const boxes = [], corners = group || away ? [] : this.corners();
     for (const it of items) {
       const l = this.label(it.id, it.title, it.sub, it);
+      if (l.row !== it.row) { l.row = it.row; l.room = 0; l.el.style.maxWidth = ''; l.el.hidden = false; // measure it whole
+        l.el.classList.toggle('row', Boolean(it.row)); l.w = l.el.offsetWidth; }
       // Shorten a label rather than let it run into the text in the corners.
       const block = small ? null : corners.find((b) => it.y + 16 > b.top && (it.align === 0 ? b.left > it.x : it.align === 1 && b.right < it.x));
       const room = block ? Math.max(0, (it.align === 0 ? block.left - it.x : it.x - block.right) - 14) : 9999, w = Math.min(l.w, room);
       if (l.room !== room) { l.room = room; l.el.style.maxWidth = block ? `${room}px` : ''; }
       const left = it.x - w * it.align, box = [left, it.y - 14, left + w, it.y + 14];
       const clash = small && boxes.some((b) => box[0] < b[2] + 6 && box[2] + 6 > b[0] && box[1] < b[3] && box[3] > b[1]);
-      const out = left < 4 || box[2] > W - 4 || it.y < 68 || it.y > H - 12 || clash || w < 50;
+      const out = left < 4 || box[2] > W - 4 || it.y < 68 || it.y > H - 12 || clash || (block && w < 50);
       l.el.hidden = out;
       if (out) continue;
       boxes.push(box);
-      l.el.className = `label${it.dim ? ' dim' : ''}${it.hot ? ' hot' : ''}${it.shared ? ' shared' : ''}${it.paper !== undefined && it.paper === this.view.paper ? ' hot' : ''}`;
+      l.el.className = `label${it.row ? ' row' : ''}${it.dim ? ' dim' : ''}${it.hot ? ' hot' : ''}${it.shared ? ' shared' : ''}${it.paper !== undefined && it.paper === this.view.paper ? ' hot' : ''}`;
       l.el.style.textAlign = it.align === 1 ? 'right' : it.align === 0 ? 'left' : 'center';
       l.el.style.transform = `translate(${Math.round(left)}px,${Math.round(it.y - 14)}px)`;
       c.strokeStyle = it.hot ? `rgb(${ACCENT})` : `rgba(${INK},${it.dim ? 0.12 : 0.32})`;
-      c.beginPath(); c.moveTo(...it.from); c.lineTo(it.x + (it.align === 1 ? 5 : it.align === 0 ? -5 : 0), it.align === 0.5 ? it.y + (it.y < it.from[1] ? 15 : -15) : it.y); c.stroke();
+      c.beginPath(); c.moveTo(...it.from); c.lineTo(it.x + (it.align === 1 ? 5 : -5), it.y - (it.row ? 5 : 0)); c.stroke();
     }
     c.setLineDash([]);
     for (const [id, l] of this.pool) if (!l.used) { l.el.remove(); this.pool.delete(id); }
@@ -607,12 +620,12 @@ export class Stage {
 }
 
 /** Pack circles in rings inside the hub ring, biggest outside. items: [{ weight, text, lab }] */
-export function packRings(items, outer = R.hub - 24, inner = 44) {
+export function packRings(items, outer = R.hub - 24, inner = 42) {
   const out = [], top = Math.sqrt(items[0]?.weight || 1);
   let i = 0, edge = outer;
   while (i < items.length && edge > inner) {
-    const r = clamp((Math.sqrt(items[i].weight) / top) * 11, 2.9, 11), mid = edge - r, start = -Math.PI / 2 + out.length * 0.01, room = Math.max(1, Math.floor((TAU * mid) / (r * 2.3)));
-    for (let j = 0; j < room && i < items.length; j++, i++) { const [x, y] = polar(start + (j / room) * TAU, mid); out.push({ ...items[i], x, y, r }); }
+    const r = clamp((Math.sqrt(items[i].weight) / top) * 9, 2.1, 9), mid = edge - r, room = Math.max(1, Math.floor((SPAN * mid) / (r * 2.3)));
+    for (let j = 0; j < room && i < items.length; j++, i++) { const [x, y] = polar(START + ((j + 0.5) / room) * SPAN, mid); out.push({ ...items[i], x, y, r }); }
     edge -= r * 2.3;
   }
   return out;

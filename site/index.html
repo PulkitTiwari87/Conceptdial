@@ -11,7 +11,7 @@
 try { for (const k of ['theme', 'reading-list', 'progress']) { const old = localStorage.getItem('guider.' + k); if (old === null) continue; if (localStorage.getItem('neurodial.' + k) === null) localStorage.setItem('neurodial.' + k, old); localStorage.removeItem('guider.' + k); } } catch {}
 try { const t = localStorage.getItem('neurodial.theme'); if (/^[a-z]+$/.test(t)) document.documentElement.dataset.theme = t; } catch {}
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000'/%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23e6fff0' stroke-width='1.6'/%3E%3Cpath d='M16 8l-2.6 5.4L8 16l2.6-5.4z' fill='%231fe07a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000'/%3E%3Cpath d='M7 18a7.5 7.5 0 1 1 10 0' fill='none' stroke='%23e6fff0' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M12 12.5l3-4.2' stroke='%231fe07a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600&display=swap">
@@ -20,11 +20,11 @@ try { const t = localStorage.getItem('neurodial.theme'); if (/^[a-z]+$/.test(t))
 </head>
 <body class="loading">
 <header>
-  <nav id="nav" aria-label="Main"></nav>
   <a class="brand" href="#/" aria-label="Neurodial, open the map">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="3" y1="1" x2="21" y2="23"><stop/><stop offset=".45"/><stop offset=".7"/></linearGradient><circle cx="12" cy="12" r="9" fill="none" stroke-width="1.4"/><path d="M12 .8v4M12 19.2v4M.8 12h4M19.2 12h4" stroke-width="1.4"/><path d="M16 8l-2.6 5.4L8 16l2.6-5.4z" fill="var(--accent)" stroke="none"/></svg>
-    <span>NEURODIAL</span>
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="3" y1="4" x2="21" y2="20"><stop/><stop offset=".45"/><stop offset=".7"/></linearGradient><path d="M5.64 18.86A9 9 0 1 1 18.36 18.86" fill="none" stroke-width="2.6" stroke-linecap="round"/><path d="M12 12.5l4-5.5" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12.5" r="2.2" fill="var(--accent)" stroke="none"/></svg>
+    <span>Neurodial</span>
   </a>
+  <nav id="nav" aria-label="Main"></nav>
   <div class="tools">
     <a id="original" target="_blank" rel="noopener" hidden>Read the paper</a>
     <button type="button" id="back" hidden>Back <kbd>Esc</kbd></button>
@@ -40,7 +40,6 @@ try { const t = localStorage.getItem('neurodial.theme'); if (/^[a-z]+$/.test(t))
       <canvas id="base" aria-hidden="true"></canvas>
       <canvas id="fx" aria-hidden="true"></canvas>
       <div id="center"></div>
-      <div id="drift"></div>
       <div id="labels"></div>
       <div id="tip" hidden></div>
     </div>
@@ -50,9 +49,6 @@ try { const t = localStorage.getItem('neurodial.theme'); if (/^[a-z]+$/.test(t))
   </section>
   <article id="page"></article>
 </main>
-
-<i class="tick" aria-hidden="true"></i><i class="tick" aria-hidden="true"></i><i class="tick" aria-hidden="true"></i><i class="tick" aria-hidden="true"></i>
-<svg class="dialmark" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="172" pathLength="360" stroke-width="10" stroke-dasharray=".35 3.65"/><circle cx="200" cy="200" r="150" stroke-dasharray="1 9"/><circle cx="200" cy="200" r="118"/><path d="M200 68v28M200 304v28M68 200h28M304 200h28"/></svg>
 
 <div id="themes" popover></div>
 

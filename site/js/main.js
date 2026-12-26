@@ -15,9 +15,7 @@ function makeDials() {
   conceptDial = buildDial(D.families.map((f, i) => ({
     key: f.code, label: f.name, code: f.code, text: f.text,
     strips: D.concepts.flatMap((c, j) => (c.f === i && byConcept[j].length ? [{ key: c.slug, label: c.name, papers: byConcept[j], concept: j }] : [])),
-  })), D.links, {
-    ring: [...papers.keys()].filter((i) => papers[i].url.includes('arxiv')).sort((a, b) => (papers[b].date < papers[a].date ? -1 : 1)).slice(0, 20).map((i) => `arXiv ${papers[i].url.split('/').pop()}`),
-  });
+  })), D.links);
   conceptDial.groups.forEach((g) => (g.sub = sub(g.count)));
 
   const letters = new Map();
@@ -164,13 +162,13 @@ function chrome() {
     labs: ['Every lab, and what it has worked on.', `${D.labs.length} universities, institutes and companies behind the papers. Open a letter or a circle, then a lab, to see its work field by field.`, `<a href="${hrefOf('labs', D.labs[0].letter, D.labs[0].slug)}">Open the biggest lab</a>`],
     years: ['The history of AI, with the turning points lit up.', `${fmt(papers.length)} papers since ${papers.reduce((m, p) => (p.date < m ? p.date : m), '9').slice(0, 4)}, ${marks} of them landmarks that changed the field. Open a year, then a month.`, `<a href="${hrefOf('years', '2017')}">Open 2017</a>`],
   }[mode];
-  $('#intro').innerHTML = `<h1>${intro[0]}</h1><p>${intro[1]}</p><p class="lead">${intro[2]} or <button type="button" data-find>search the papers</button>.</p><nav aria-label="Pages">${[...TABS.slice(1), ['About', '#/about']].map((t) => link(t)).join('')}</nav>`;
+  $('#intro').innerHTML = `<h1>${intro[0]}</h1><p>${intro[1]}</p><p class="lead">${intro[2]} or <button type="button" data-find>search the papers</button>.</p><nav aria-label="Pages">${[...TABS.slice(1), ['About', '#/about'], ['Privacy', '#/privacy']].map((t) => link(t)).join('')}</nav>`;
   const stats = {
     concepts: [['papers', papers.length], ['fields', D.families.length], ['concepts', D.concepts.length, '#/glossary'], ['labs', D.labs.length, '#/labs'], ['landmarks', marks, '#/papers']],
     labs: [['labs', D.labs.length], ['papers with a lab', papers.filter((p) => p.labs.length).length], ['letters', labDial.groups.length]],
     years: [['papers', papers.length], ['landmarks', marks, '#/papers', 1], ['this year', (yearDial.groups.at(-1)?.ids || []).length]],
   }[mode];
-  const note = { concepts: 'Each strip is a concept. Zoom in and every dot is a paper. Lines through the middle join fields that share papers.', labs: 'Each hub is a letter and each strip a lab. Every circle inside is a lab too: click one to open it.', years: 'Each hub is a year and each strip a month. The bright dots inside are landmark papers: click one to read it.' }[mode];
+  const note = { concepts: 'Each bar is a concept. Zoom in and every dot is a paper. The lines join fields that share papers.', labs: 'Each hub is a letter and each bar a lab. Every circle inside is a lab too: click one to open it.', years: 'Each hub is a year and each bar a month. The bright dots inside are landmark papers: click one to read it.' }[mode];
   $('#stats').innerHTML = `<dl>${stats.map(([n, v, href, hot]) => `<div${hot ? ' class="hot"' : ''}><dt>${href ? `<a href="${href}">${n}</a>` : n}</dt><dd>${fmt(v)}</dd></div>`).join('')}</dl><p>${note}</p>`;
   const mid = strip || group ? '' : top ? `<b>${esc(mode === 'labs' ? top.key : top.label)}</b><span>${mode === 'labs' ? plural(top.labs.length, 'lab') : sub(top.ids.length)}</span>${top.marks?.length ? `<em>${plural(top.marks.length, 'landmark')}</em>` : ''}`
     : mode === 'labs' ? `<b>${D.labs.length}</b><span>labs</span>` : mode === 'years' ? `<b>${fmt(papers.length)}</b><span>papers</span><em>${marks} landmarks</em>` : '';
@@ -198,7 +196,7 @@ function panel() {
   } else {
     const n = top.ids ? top.ids.length : top.count;
     box.innerHTML = `<p class="kind">${mode === 'labs' ? 'Labs filed under' : 'Published'}</p><h2>${esc(mode === 'labs' ? top.key : top.label)}</h2><p class="hot">${mode === 'labs' ? `${plural(top.labs.length, 'lab')} · ${sub(n)}` : `${sub(n)}${top.marks.length ? ` · ${plural(top.marks.length, 'landmark')}` : ''}`}</p>
-      <p>${mode === 'labs' ? 'Each hub on the dial is a lab. Its strips are the fields it published in.' : 'The dial reads like a clock. Each hub fans out into the fields published then.'}</p>
+      <p>${mode === 'labs' ? 'Each hub on the dial is a lab. Its bars are the fields it published in.' : 'The dial runs clockwise, from earliest to latest. Each hub fans out into the fields published then.'}</p>
       ${top.marks?.length ? `<h3>Landmarks</h3><ul class="papers">${top.marks.map(paperRow).join('')}</ul>` : ''}
       <h3>${mode === 'labs' ? 'Labs' : top.key.length === 4 ? 'Months' : 'Years'}</h3><ul class="rows">${dial.groups.map((g) => row(g.label, hrefOf(mode, top.key, g.key), fmt(g.ids.length))).join('')}</ul>`;
   }
@@ -343,34 +341,6 @@ themes.addEventListener('change', (e) => {
 });
 themes.addEventListener('toggle', (e) => { if (e.newState === 'open') themes.querySelector(':checked').focus(); });
 
-// ---------- drifting labs at the sides of the overview ----------
-function drift() {
-  const shown = D.labs.slice(0, 14).map((l, i) => {
-    const a = document.createElement('a');
-    a.href = hrefOf('labs', l.letter, l.slug); a.textContent = initials(l.name); a.title = l.name; a.setAttribute('aria-label', l.name);
-    a.addEventListener('focus', () => { a.dataset.hold = 1; }); a.addEventListener('blur', () => { delete a.dataset.hold; });
-    $('#drift').append(a);
-    return { a, side: i % 2 ? 1 : -1, at: Math.floor(i / 2) / 7 };
-  });
-  let t = 0, last = 0, hold = false;
-  $('#drift').addEventListener('pointerover', () => { hold = true; });
-  $('#drift').addEventListener('pointerout', () => { hold = false; });
-  const tick = (now) => {
-    requestAnimationFrame(tick);
-    const dt = Math.min(50, now - last); last = now;
-    const on = !state.page && state.mode === 'concepts' && state.trail.length === 1 && stage.W >= 1180 && stage.cam.k <= stage.goal().k * 1.02 && !stage.tween;
-    $('#drift').classList.toggle('on', on);
-    if (!on) return;
-    if (!hold && !stage.motion.matches && !shown.some((s) => s.a.dataset.hold)) t += dt / 90000;
-        for (const s of shown) {
-      const f = (s.at + t) % 1, bulge = Math.sin(f * Math.PI) * 34;
-      s.a.style.transform = `translate(${stage.cx + s.side * (stage.W / 2 - 92 + bulge) - 13}px,${stage.H * (0.14 + 0.5 * (s.side > 0 ? f : 1 - f))}px)`;
-      s.a.style.opacity = Math.min(1, 9 * f, 9 * (1 - f));
-    }
-  };
-  requestAnimationFrame(tick);
-}
-
 // ---------- start ----------
 try {
   await store.load();
@@ -394,7 +364,6 @@ try {
     const flip = at[0] > stage.W - 320;
     el.style.transform = `translate(${at[0] + (flip ? -14 : 14)}px,${at[1] - 12}px) translate(${flip ? '-100%' : '0'},-100%)`;
   };
-  drift();
   addEventListener('hashchange', render);
   render();
   document.body.classList.remove('loading');

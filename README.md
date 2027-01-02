@@ -7,7 +7,7 @@ A zoomable map of AI and machine learning: 302 concepts in 21 fields, linked to 
     npm start
 
 Then open http://localhost:4173. There is nothing to install: no dependencies and no build step.
-Live at https://neurodial-aae.pages.dev, hosted on Cloudflare Pages. To update it, open the `neurodial` project there, choose "Create deployment" and drop in the `site/` folder. Pushing to GitHub does not update it. Any other static host works too. The privacy page (`privacy` in `site/js/pages.js`) names Cloudflare as the host, so change it if you use another.
+Live at https://conceptdial.pages.dev, hosted on Cloudflare Pages. To update it, open the `conceptdial` project there, choose "Create deployment" and drop in the `site/` folder. Pushing to GitHub does not update it. Any other static host works too. The privacy page (`privacy` in `site/js/pages.js`) names Cloudflare as the host, so change it if you use another.
 
 ## Change it
 
